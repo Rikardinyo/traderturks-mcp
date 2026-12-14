@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "traderturks-crypto": {
+      "command": "node",
+      "args": ["./index.mjs"],
+      "env": {
+        "TRADERTURKS_API_KEY": "tt_live_OPTIONAL_PREMIUM_KEY"
+      }
+    }
+  }
+}

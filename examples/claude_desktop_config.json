@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "traderturks-crypto": {
+      "command": "npx",
+      "args": ["-y", "traderturks-mcp"],
+      "env": {
+        "TRADERTURKS_API_KEY": ""
+      }
+    }
+  }
+}

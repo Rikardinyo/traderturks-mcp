@@ -1,0 +1,43 @@
+{
+  "name": "traderturks-mcp",
+  "version": "1.1.0",
+  "description": "Free & Premium Crypto Market Intelligence MCP Server (Hyperliquid real liquidation whales, 8-exchange arbitrage, funding rates, 0-100 technical scores, liquidations, OI history) powered by TraderTurks.",
+  "type": "module",
+  "bin": {
+    "traderturks-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "examples"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "crypto",
+    "bitcoin",
+    "hyperliquid",
+    "whales",
+    "liquidation",
+    "arbitrage",
+    "funding-rate",
+    "claude",
+    "cursor",
+    "ai-agent",
+    "traderturks"
+  ],
+  "license": "MIT",
+  "homepage": "https://traderturks.com/mcp/en",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rikardinyo/traderturks-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rikardinyo/traderturks-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
