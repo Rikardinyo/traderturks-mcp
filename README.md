@@ -11,6 +11,14 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-8b5cf6.svg)](./package.json)
 [![MCP Protocol](https://img.shields.io/badge/MCP-JSON--RPC%202.0-f59e0b.svg)](https://modelcontextprotocol.io)
 [![Live Portal](https://img.shields.io/badge/Live%20Portal-traderturks.com%2Fmcp-ef4444.svg)](https://traderturks.com/mcp/en)
+[![Glama MCP](https://glama.ai/mcp/servers/@Rikardinyo/traderturks-mcp/badge)](https://glama.ai/mcp/servers/@Rikardinyo/traderturks-mcp)
+[![Smithery](https://smithery.ai/badge/@Rikardinyo/traderturks-mcp)](https://smithery.ai/server/@Rikardinyo/traderturks-mcp)
+
+---
+
+### 🔍 Try Online & Inspect Before Installing
+
+You can inspect **TraderTurks Crypto MCP** on [Glama MCP Directory](https://glama.ai/mcp/servers/@Rikardinyo/traderturks-mcp) to browse all 6 tools, check the server quality score, and test live tool calls directly in your browser using the [Glama MCP Inspector](https://glama.ai/mcp/inspector) — or test directly on [traderturks.com/mcp/en](https://traderturks.com/mcp/en).
 
 ---
 
