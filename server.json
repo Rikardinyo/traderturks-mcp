@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Rikardinyo/traderturks-mcp",
+  "title": "TraderTurks Crypto Intelligence",
+  "description": "Real-time crypto whales (Hyperliquid real liquidation prices), 8-exchange spot arbitrage, perpetual funding rates, 24h liquidations, and 0-100 technical scores.",
+  "websiteUrl": "https://traderturks.com/mcp/en",
+  "repository": {
+    "url": "https://github.com/Rikardinyo/traderturks-mcp",
+    "source": "github"
+  },
+  "version": "1.2.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://traderturks.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer tt_live_... API key from https://traderturks.com/mcp/en for 300 req/min & full 600+ coin depth. Omit for instant Free Tier (15 req/hour).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
