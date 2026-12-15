@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto Intelligence MCP Server (Zero-dependency JSON-RPC 2.0 over stdio).
+/* TraderTurks Crypto Intelligence MCP Server v1.3.0 (Zero-dependency JSON-RPC 2.0 over stdio — 11 Live Tools).
    - Free tier (no API key): 15 req/hour preview data.
    - Premium tier (TRADERTURKS_API_KEY=tt_live_...): 300 req/min full market depth.
    Docs in 13 languages: https://traderturks.com/mcp/en */
@@ -8,6 +8,13 @@ import readline from "node:readline";
 
 const API_BASE = (process.env.TRADERTURKS_API_BASE || "https://traderturks.com").replace(/\/+$/, "");
 const API_KEY = (process.env.TRADERTURKS_API_KEY || "").trim();
+
+const READONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: true,
+};
 
 const TOOLS = [
   {
@@ -19,6 +26,7 @@ const TOOLS = [
         limit: { type: "number", description: "Max coins to return (Free: 10, Premium: 1-200)" },
       },
     },
+    annotations: { title: "Crypto Technical Scores", ...READONLY_ANNOTATIONS },
   },
   {
     name: "get_hyperliquid_whales",
@@ -29,24 +37,28 @@ const TOOLS = [
         coin: { type: "string", description: "Optional coin filter like BTC, ETH, SOL (Premium tier)" },
       },
     },
+    annotations: { title: "Hyperliquid On-Chain Whales", ...READONLY_ANNOTATIONS },
   },
   {
     name: "get_exchange_arbitrage",
     description: "Get live cross-exchange spot crypto price spreads across 8 exchanges (Binance, Bybit, OKX, Gate, KuCoin, Bitget, MEXC, HTX). Free: top 5. Premium: top 50.",
     inputSchema: { type: "object", properties: {} },
+    annotations: { title: "8-Exchange Crypto Arbitrage", ...READONLY_ANNOTATIONS },
   },
   {
     name: "get_funding_rates",
     description: "Get extreme 8h perpetual futures funding rates and RSI squeeze signals across crypto pairs. Free: top 10. Premium: top 100.",
     inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Perpetual Funding Rates", ...READONLY_ANNOTATIONS },
   },
   {
-    name: "get_liquidations",
+    name: "get_liquidations_24h",
     description: "Get live 24h Binance Futures forced long/short liquidation totals and top liquidated coins. Free: top 5. Premium: top 30.",
     inputSchema: { type: "object", properties: {} },
+    annotations: { title: "24h Forced Liquidations", ...READONLY_ANNOTATIONS },
   },
   {
-    name: "get_crypto_oi_history",
+    name: "get_futures_oi_history",
     description: "Get Binance Futures Open Interest history series for any USDT perpetual pair. Free: 30 candles. Premium: 200 candles.",
     inputSchema: {
       type: "object",
@@ -55,13 +67,44 @@ const TOOLS = [
         interval: { type: "string", description: "Timeframe: 5m, 15m, 30m, 1h, 4h, 1d (default 1h)" },
       },
     },
+    annotations: { title: "Futures Open Interest History", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_btc_cycle_signals",
+    description: "Get 12 live Bitcoin Bull Market Peak Indicators (Pi Cycle Top, Mayer Multiple, 200W MA, 2Y MA×5, AHR999, Power-Law Rainbow Band, Weekly RSI) + BTC/ETH monthly returns.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Bitcoin Cycle & 12 Bull Peak Signals", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_coinbase_premium",
+    description: "Get live US institutional Coinbase vs Binance BTC & ETH Premium Index (USD & %), futures basis carry APR, and global stablecoin liquidity & DeFi chain TVL.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Coinbase Premium & Stablecoin Liquidity", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_altcoin_season",
+    description: "Get live Altcoin Season Index (0-100), 500+ pair market breadth, and 8-sector crypto narrative rotation performance.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Altcoin Season Index & Sector Rotation", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_funding_arbitrage",
+    description: "Get live delta-neutral cross-exchange perpetual funding rate arbitrage spreads (APR %) and Spot+Perp Cash & Carry APR across Binance, Bybit, Bitget & Gate.io.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Delta-Neutral Funding Rate Arbitrage", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_unusual_oi_radar",
+    description: "Get live Unusual Open Interest (OI) explosion alerts, negative-funding short squeezes, and Top Trader Whale vs Global Retail Long/Short positioning delta.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Unusual OI Explosion & Whale L/S Radar", ...READONLY_ANNOTATIONS },
   },
 ];
 
 async function fetchMcp(query) {
   const headers = {
     accept: "application/json",
-    "user-agent": "traderturks-mcp/1.1.0",
+    "user-agent": "traderturks-mcp/1.3.0",
     ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
   };
   const res = await fetch(`${API_BASE}/api/mcp?${query}`, {
@@ -86,12 +129,17 @@ async function callTool(name, args = {}) {
   }
   if (name === "get_exchange_arbitrage") return fetchMcp("arac=arbitrage");
   if (name === "get_funding_rates") return fetchMcp("arac=funding");
-  if (name === "get_liquidations") return fetchMcp("arac=liquidations");
-  if (name === "get_crypto_oi_history") {
+  if (name === "get_liquidations_24h" || name === "get_liquidations") return fetchMcp("arac=liquidations");
+  if (name === "get_futures_oi_history" || name === "get_crypto_oi_history") {
     const sym = String(args.symbol || "BTCUSDT").toUpperCase().replace(/[^A-Z0-9]/g, "");
     const iv = String(args.interval || "1h");
     return fetchMcp(`arac=oi&sembol=${encodeURIComponent(sym)}&periyot=${encodeURIComponent(iv)}`);
   }
+  if (name === "get_btc_cycle_signals" || name === "get_btc_cycle") return fetchMcp("arac=btc_cycle");
+  if (name === "get_coinbase_premium") return fetchMcp("arac=coinbase_premium");
+  if (name === "get_altcoin_season") return fetchMcp("arac=altcoin_season");
+  if (name === "get_funding_arbitrage") return fetchMcp("arac=funding_arbitrage");
+  if (name === "get_unusual_oi_radar") return fetchMcp("arac=oi_radar");
   throw new Error(`Unknown tool: ${name}`);
 }
 
@@ -119,7 +167,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2024-11-05",
           capabilities: { tools: {} },
-          serverInfo: { name: "traderturks-mcp", version: "1.1.0" },
+          serverInfo: { name: "traderturks-mcp", version: "1.3.0" },
         },
       });
     } else if (method === "tools/list") {
