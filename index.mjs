@@ -99,6 +99,18 @@ const TOOLS = [
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Unusual OI Explosion & Whale L/S Radar", ...READONLY_ANNOTATIONS },
   },
+  {
+    name: "get_news_sentiment",
+    description: "Get clean crypto-only news sentiment score (-100 to +100) and verified headlines with coin tags (zero stock/API spam).",
+    inputSchema: { type: "object", properties: { symbol: { type: "string", description: "Optional coin filter like BTC, ETH, SOL" } } },
+    annotations: { title: "Clean Crypto News Sentiment", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_ai_consensus",
+    description: "Get 3-Brain Crypto AI Consensus combining Clean News Sentiment, ML upside probability, and Spot/Perp Orderflow + Whale positioning.",
+    inputSchema: { type: "object", properties: { symbol: { type: "string", description: "Optional coin filter like BTC, ETH, SOL" } } },
+    annotations: { title: "3-Brain Crypto AI Consensus", ...READONLY_ANNOTATIONS },
+  },
 ];
 
 async function fetchMcp(query) {
@@ -140,6 +152,14 @@ async function callTool(name, args = {}) {
   if (name === "get_altcoin_season") return fetchMcp("arac=altcoin_season");
   if (name === "get_funding_arbitrage") return fetchMcp("arac=funding_arbitrage");
   if (name === "get_unusual_oi_radar") return fetchMcp("arac=oi_radar");
+  if (name === "get_news_sentiment") {
+    const sym = args.symbol ? `&sembol=${encodeURIComponent(String(args.symbol).toUpperCase())}` : "";
+    return fetchMcp(`arac=news_sentiment${sym}`);
+  }
+  if (name === "get_ai_consensus") {
+    const sym = args.symbol ? `&sembol=${encodeURIComponent(String(args.symbol).toUpperCase())}` : "";
+    return fetchMcp(`arac=ai_consensus${sym}`);
+  }
   throw new Error(`Unknown tool: ${name}`);
 }
 
@@ -167,7 +187,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2024-11-05",
           capabilities: { tools: {} },
-          serverInfo: { name: "traderturks-mcp", version: "1.3.0" },
+          serverInfo: { name: "traderturks-mcp", version: "1.4.0" },
         },
       });
     } else if (method === "tools/list") {

@@ -1,6 +1,6 @@
 {
   "name": "traderturks-mcp",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Free & Premium Crypto Market Intelligence MCP Server (11 tools: Hyperliquid real liquidation whales, Coinbase Institutional Premium, 12 BTC Bull Peak cycle signals, Altcoin Season Index, Funding Rate Arbitrage, Unusual OI Radar, 8-exchange arbitrage, 0-100 scores) powered by TraderTurks.",
   "type": "module",
   "bin": {
