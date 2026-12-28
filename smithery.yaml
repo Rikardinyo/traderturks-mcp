@@ -19,7 +19,7 @@ startCommand:
       args: ['index.mjs'],
       env: {
         ...(config.apiKey ? { TRADERTURKS_API_KEY: config.apiKey } : {}),
-        ...(config.apiUrl ? { TRADERTURKS_API_URL: config.apiUrl } : {})
+        ...(config.apiUrl ? { TRADERTURKS_API_BASE: config.apiUrl, TRADERTURKS_API_URL: config.apiUrl } : {})
       }
     })
   exampleConfig: {}

@@ -1,7 +1,7 @@
 {
   "name": "traderturks-mcp",
-  "version": "1.4.0",
-  "description": "Free & Premium Crypto Market Intelligence MCP Server (11 tools: Hyperliquid real liquidation whales, Coinbase Institutional Premium, 12 BTC Bull Peak cycle signals, Altcoin Season Index, Funding Rate Arbitrage, Unusual OI Radar, 8-exchange arbitrage, 0-100 scores) powered by TraderTurks.",
+  "version": "1.9.0",
+  "description": "22-Tool Crypto & Quant Intelligence MCP Server: Polymarket × Deribit N(d2) arbitrage, Pine Script Catch-the-Cheat linter, 5-Attack Strategy Killer, ICT/SMC Smart Money X-Ray, Market Maker risk, Rocket Radar, Hyperliquid whales & L1/HyperEVM ecosystem, 24/7 FX/RWA/Macro perps, 9-exchange arbitrage, 12 BTC cycle peak signals, Coinbase premium, Altcoin Season, 7-venue funding arbitrage, unusual OI radar, 3-brain AI consensus, Fear & Greed, and 0-100 scores.",
   "type": "module",
   "bin": {
     "traderturks-mcp": "./index.mjs"
@@ -10,6 +10,8 @@
     "index.mjs",
     "README.md",
     "LICENSE",
+    "server.json",
+    "smithery.yaml",
     "docs",
     "examples"
   ],
@@ -19,17 +21,26 @@
     "crypto",
     "bitcoin",
     "hyperliquid",
+    "polymarket",
+    "deribit",
+    "pine-script",
+    "quant",
+    "backtest",
     "whales",
     "liquidation",
     "arbitrage",
     "funding-rate",
+    "funding-arbitrage",
+    "bitcoin-cycle",
+    "altcoin-season",
+    "open-interest",
     "claude",
     "cursor",
     "ai-agent",
     "traderturks"
   ],
   "license": "MIT",
-  "homepage": "https://traderturks.com/mcp/en",
+  "homepage": "https://traderturks.com/en/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/Rikardinyo/traderturks-mcp.git"

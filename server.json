@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rikardinyo/traderturks-mcp",
-  "title": "TraderTurks Crypto Intelligence",
-  "description": "Live crypto whales, Coinbase premium, BTC cycle, funding arbitrage, OI radar & 0-100 scores.",
-  "websiteUrl": "https://traderturks.com/mcp/en",
+  "title": "TraderTurks Crypto & Quant Intelligence (22 Tools)",
+  "description": "Polymarket × Deribit arbitrage, Pine cheat linter, Strategy Killer, Hyperliquid whales & 18+ live crypto tools.",
+  "websiteUrl": "https://traderturks.com/en/mcp",
   "repository": {
     "url": "https://github.com/Rikardinyo/traderturks-mcp",
     "source": "github"
   },
-  "version": "1.4.0",
+  "version": "1.9.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Bearer tt_live_... API key from https://traderturks.com/mcp/en for 300 req/min & full 600+ coin depth. Omit for instant Free Tier (15 req/hour).",
+          "description": "Optional Bearer tt_live_... API key from https://traderturks.com/en/mcp for 300 req/min & full 600+ coin depth. Omit for instant Free Tier (15 req/hour).",
           "isRequired": false,
           "isSecret": true
         }
