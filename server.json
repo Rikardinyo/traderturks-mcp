@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rikardinyo/traderturks-mcp",
-  "title": "TraderTurks Crypto & Quant Intelligence (22 Tools)",
-  "description": "Polymarket × Deribit arbitrage, Pine cheat linter, Strategy Killer, Hyperliquid whales & 18+ live crypto tools.",
+  "title": "TraderTurks Crypto & Quant Intelligence (34+ Built-in & Custom Tools)",
+  "description": "Auto-syncing Custom MCP Factory, Orderbook X-Ray, Options GEX, Polymarket × Deribit, Pine linter, Strategy Killer & 30+ live crypto modules.",
   "websiteUrl": "https://traderturks.com/en/mcp",
   "repository": {
     "url": "https://github.com/Rikardinyo/traderturks-mcp",
     "source": "github"
   },
-  "version": "1.9.0",
+  "version": "2.0.0",
   "remotes": [
     {
       "type": "streamable-http",

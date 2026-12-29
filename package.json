@@ -1,7 +1,7 @@
 {
   "name": "traderturks-mcp",
-  "version": "1.9.0",
-  "description": "22-Tool Crypto & Quant Intelligence MCP Server: Polymarket × Deribit N(d2) arbitrage, Pine Script Catch-the-Cheat linter, 5-Attack Strategy Killer, ICT/SMC Smart Money X-Ray, Market Maker risk, Rocket Radar, Hyperliquid whales & L1/HyperEVM ecosystem, 24/7 FX/RWA/Macro perps, 9-exchange arbitrage, 12 BTC cycle peak signals, Coinbase premium, Altcoin Season, 7-venue funding arbitrage, unusual OI radar, 3-brain AI consensus, Fear & Greed, and 0-100 scores.",
+  "version": "2.0.0",
+  "description": "34+ Built-in & Auto-Synced Custom Crypto Quant MCP Server: Dynamic Custom MCP Factory (compose any 1-6 site modules & auto-sync globally), Orderbook X-Ray & Stoikov Microprice, Crypto Doctor, Options Max Pain & GEX, Turkish Exchanges USDT/TRY Spread, Spot/Perp CVD, Chart Signals, ML Lab, Cross-Pair Cointegration, Polymarket × Deribit N(d2), Pine Catch-the-Cheat linter, 5-Attack Strategy Killer, ICT/SMC, Hyperliquid whales & 5,000 bilingual news.",
   "type": "module",
   "bin": {
     "traderturks-mcp": "./index.mjs"

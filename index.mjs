@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto & Quant Intelligence MCP Server v1.9.0 (Zero-dependency JSON-RPC 2.0 over stdio — 22 Live Tools).
+/* TraderTurks Crypto & Quant Intelligence MCP Server v2.0.0 (Zero-dependency JSON-RPC 2.0 over stdio — 34+ Built-in & Auto-Synced Custom Tools).
    - Free tier (no API key): 15 req/hour preview data.
-   - Premium tier (TRADERTURKS_API_KEY=tt_live_...): 300 req/min full market depth.
+   - Premium tier (TRADERTURKS_API_KEY=tt_live_...): 300 req/min full market depth + Custom MCP Builder (`create_custom_mcp_tool`).
    Docs in 13 languages: https://traderturks.com/en/mcp */
 
 import readline from "node:readline";
@@ -117,14 +117,30 @@ const TOOLS = [
   {
     name: "get_news_sentiment",
     description:
-      "Returns clean crypto-only news sentiment score (-100 to +100), positive/negative breakdown, and verified crypto headlines with ticker tags (zero stock/API spam). Optional symbol filter.",
+      "Returns bilingual (Turkish + English) clean crypto-only news sentiment score (-100 to +100), market impact score (-100 to +100), positive/negative/neutral breakdown, phrase-level sentiment & event impact evidence, X/Twitter source URLs, and verified crypto headlines with ticker tags.",
     inputSchema: {
       type: "object",
       properties: {
         symbol: { type: "string", description: "Optional coin ticker like BTC, ETH, SOL." },
+        sentiment: { type: "string", description: "Optional sentiment filter: POZITIF, NEGATIF, or NOTR." },
+        limit: { type: "number", description: "Max headlines to return (Free: 8, Premium: 1-150, default 50)." },
       },
     },
-    annotations: { title: "Clean Crypto News Sentiment", ...READONLY_ANNOTATIONS },
+    annotations: { title: "Bilingual Crypto News & Sentiment Evidence", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_crypto_news_archive",
+    description:
+      "Returns the live 5,000-headline bilingual (Turkish + English) crypto news feed with coin tags, source name, source URL, and cursor pagination (beforeId) for newspapers and media portals.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Optional coin filter (e.g. BTC, ETH, SOL, or BTCUSDT)." },
+        beforeId: { type: "number", description: "Optional cursor id (`nextCursorId`) to fetch the next older page." },
+        limit: { type: "number", description: "Headlines per page (Free: 10, Premium: 1-60, default 40)." },
+      },
+    },
+    annotations: { title: "5,000-Headline Bilingual Crypto News Feed", ...READONLY_ANNOTATIONS },
   },
   {
     name: "get_ai_consensus",
@@ -239,14 +255,173 @@ const TOOLS = [
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Polymarket × Deribit Implied-Prob Arbitrage", ...READONLY_ANNOTATIONS },
   },
+  {
+    name: "get_orderbook_xray",
+    description:
+      "Returns live Orderbook X-Ray & microstructure forensics for any USDT pair: Stoikov microprice, bid/ask wall clusters, spoofing/iceberg alerts, toxic flow skew, and USD slippage impact.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "USDT pair symbol, e.g. BTCUSDT, ETHUSDT, SOLUSDT (default BTCUSDT)." },
+      },
+    },
+    annotations: { title: "Orderbook X-Ray & Stoikov Microprice", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_crypto_doctor",
+    description:
+      "Returns Crypto Doctor full coin health diagnostics from historical price action: volatility & risk grade, trend health, composite score breakdown, historical similar-regime forward outcomes, and monthly/weekday/hourly seasonality.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Pair code like BTCUSDT, ETHUSDT, SOLUSDT (default BTCUSDT)." },
+      },
+    },
+    annotations: { title: "Crypto Doctor Coin Diagnostics", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_options_max_pain_gex",
+    description:
+      "Returns live BTC or ETH crypto options market structure: Max Pain strike, net Gamma Exposure (GEX) flip & walls, major Call/Put open interest walls, put/call ratio, and implied volatility term structure.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        coin: { type: "string", description: "BTC or ETH (default BTC)." },
+      },
+    },
+    annotations: { title: "Crypto Options Max Pain & GEX", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_turkish_exchanges",
+    description:
+      "Returns live Turkish crypto exchange Lira markets (BTCTurk, Paribu, Binance TR, etc.): USDT/TRY rate vs official Central Bank USD/TRY spread %, and cross-exchange TRY coin price comparison table.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max TRY pairs to return (Free: 10, Premium: 1-150, default 40)." },
+      },
+    },
+    annotations: { title: "Turkish Crypto Exchanges & USDT/TRY Spread", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_orderflow_cvd",
+    description:
+      "Returns live Spot vs Perpetual Futures Cumulative Volume Delta (CVD) divergence across top crypto pairs, flagging spot whale accumulation vs perp shorting and leveraged perp-only rallies.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max pairs to return (Free: 8, Premium: 1-100, default 30)." },
+      },
+    },
+    annotations: { title: "Spot vs Perp Orderflow & CVD", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_chart_pattern_signals",
+    description:
+      "Returns live automated technical chart pattern detections across 4H crypto pairs (Triangles, Bull/Bear Flags, Double Bottoms/Tops, Head & Shoulders) with breakout status and structural targets.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max signals to return (Free: 8, Premium: 1-100, default 30)." },
+      },
+    },
+    annotations: { title: "Automated Chart Pattern Signals", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_ml_price_forecast",
+    description:
+      "Returns calibrated out-of-sample Machine Learning directional probability forecast, feature importance weights, and accuracy scorecard for a crypto symbol and timeframe (1h, 4h, 1d).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Pair symbol like BTCUSDT or ETHUSDT (default BTCUSDT)." },
+        interval: { type: "string", description: "Timeframe: 1h, 4h, or 1d (default 4h)." },
+      },
+    },
+    annotations: { title: "ML Lab Out-of-Sample Forecast", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_market_pulse_calendar",
+    description:
+      "Returns the live Crypto Market Pulse: macro economic calendar events, upcoming coin catalysts, DeFi TVL overview, and Fear & Greed summary.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Market Pulse, Macro Calendar & Catalysts", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_cross_pair_cointegration",
+    description:
+      "Returns statistical arbitrage & cross-pair cointegration scan over the top 100 liquid pairs: spread Z-scores, correlation, half-life, and out-of-whack laggard pairs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max cointegrated pairs to return (Free: 8, Premium: 1-100, default 30)." },
+      },
+    },
+    annotations: { title: "Cross-Pair Cointegration & Laggards", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "list_site_mcp_sources",
+    description:
+      "Lists all 30+ live TraderTurks site modules (pages & data engines) and any custom-built MCP tools so authorized builders can inspect or combine them into new MCP tools.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "List All Site MCP Data Sources", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "create_custom_mcp_tool",
+    description:
+      "Creates or updates a new custom MCP tool from any 1 to 6 TraderTurks site modules and AUTOMATICALLY adds it to the global TraderTurks MCP Server (`tools/list`, `tools/call`, and REST `?arac=<name>`). Requires Admin or Moderator API key.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        name: { type: "string", description: "Unique snake_case MCP tool name (e.g. get_oyuncu_morning_brief)." },
+        title: { type: "string", description: "Human-readable title of the new MCP tool." },
+        description: { type: "string", description: "Clear description of what data this MCP tool returns." },
+        sources: { type: "array", items: { type: "string" }, description: "1 to 6 site source codes from list_site_mcp_sources." },
+        defaultSymbol: { type: "string" },
+        defaultSentiment: { type: "string" },
+        defaultLimit: { type: "number" },
+        pickFields: { type: "array", items: { type: "string" } },
+      },
+      required: ["name", "title", "description", "sources"],
+    },
+    annotations: { title: "Create & Auto-Register Custom MCP Tool", readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
 ];
+
+const ORIGIN_HEADER = (process.env.TRADERTURKS_ORIGIN || "").trim();
+
+async function fetchRemoteToolsList() {
+  try {
+    const headers = {
+      "content-type": "application/json",
+      accept: "application/json",
+      "user-agent": "traderturks-mcp/2.0.0",
+      ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
+      ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
+    };
+    const res = await fetch(`${API_BASE}/api/mcp`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const payload = await res.json().catch(() => null);
+    if (Array.isArray(payload?.result?.tools) && payload.result.tools.length > 0) {
+      return payload.result.tools;
+    }
+  } catch {
+    /* fallback to bundled TOOLS when offline */
+  }
+  return TOOLS;
+}
 
 async function callRemoteRpc(name, args = {}) {
   const headers = {
     "content-type": "application/json",
     accept: "application/json",
-    "user-agent": "traderturks-mcp/1.9.0",
+    "user-agent": "traderturks-mcp/2.0.0",
     ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
+    ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
   };
   const res = await fetch(`${API_BASE}/api/mcp`, {
     method: "POST",
@@ -295,14 +470,15 @@ rl.on("line", async (line) => {
         id,
         result: {
           protocolVersion: "2025-03-26",
-          capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: "traderturks-mcp", version: "1.9.0" },
+          capabilities: { tools: { listChanged: true } },
+          serverInfo: { name: "traderturks-mcp", version: "2.0.0" },
         },
       });
     } else if (method === "ping") {
       send({ jsonrpc: "2.0", id, result: {} });
     } else if (method === "tools/list") {
-      send({ jsonrpc: "2.0", id, result: { tools: TOOLS } });
+      const liveTools = await fetchRemoteToolsList();
+      send({ jsonrpc: "2.0", id, result: { tools: liveTools } });
     } else if (method === "tools/call") {
       const result = await callRemoteRpc(params?.name, params?.arguments);
       send({ jsonrpc: "2.0", id, result });

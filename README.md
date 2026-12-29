@@ -1,10 +1,10 @@
 <div align="center">
 
-# TraderTurks Crypto & Quant Intelligence MCP Server (v1.9.0 — 22 Live Tools)
+# TraderTurks Crypto & Quant Intelligence MCP Server (v2.0.0 — 34+ Built-in & Auto-Synced Custom Tools)
 
-**Real-time Crypto, Derivatives, On-Chain, Prediction Market & Quant Validation Intelligence for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
+**Real-time Crypto, Derivatives, On-Chain, Prediction Market, Microstructure & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
 
-*Polymarket × Deribit N(d2) Arbitrage · Catch-the-Cheat Pine Linter · 5-Attack Strategy Killer · ICT/SMC Smart Money X-Ray · Hyperliquid Whales & L1/HyperEVM Ecosystem · 24/7 FX/RWA/Macro Perps · 9-Exchange Spot Arbitrage · 7-Venue Funding Arbitrage · 12 BTC Cycle Peak Signals · Coinbase Premium · Altcoin Season · Unusual OI Radar · 3-Brain AI Consensus · Official Fear & Greed*
+*Auto-Syncing Custom MCP Factory (`create_custom_mcp_tool`) · Orderbook X-Ray & Stoikov Microprice · Crypto Doctor · Options Max Pain & GEX · Turkish Exchanges USDT/TRY Spread · Spot vs Perp CVD · Chart Pattern Signals · ML Lab · Cross-Pair Cointegration · Bilingual 5,000-Headline News & Sentiment · Polymarket × Deribit N(d2) Arbitrage · Catch-the-Cheat Pine Linter · 5-Attack Strategy Killer · ICT/SMC Smart Money X-Ray · Hyperliquid Whales & L1/HyperEVM Ecosystem · 24/7 FX/RWA/Macro Perps · 9-Exchange Spot Arbitrage · 7-Venue Funding Arbitrage · 12 BTC Cycle Peak Signals · Coinbase Premium · Altcoin Season · Unusual OI Radar · 3-Brain AI Consensus · Official Fear & Greed*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3b82f6.svg)](https://nodejs.org)
@@ -32,9 +32,9 @@
 
 ---
 
-## Why TraderTurks MCP v1.9.0?
+## Why TraderTurks MCP v2.0.0?
 
-Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v1.9.0** gives your AI agent **22 institutional-grade market, derivatives, prediction-market, and quantitative auditing tools** directly from our live sub-30ms crypto engine — with **zero npm dependencies** and **zero API key required to start**:
+Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.0.0** gives your AI agent **34+ institutional-grade market, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
 
 - **Polymarket × Deribit Implied-Probability Arbitrage (`get_polymarket_deribit_arbitrage`):** Compares live Polymarket crypto contracts against institutional Deribit Black-Scholes `N(d2)` option probabilities, detects sub-\$1.00 outcome baskets, broken strike ladders, and ranks opportunities by annualized locked-capital APR% with Half/Quarter-Kelly sizing.
 - **Pine Script Catch-the-Cheat Honesty Auditor (`lint_pine_script`):** Static 10-rule honesty linter catching `lookahead_on`, unshifted `request.security()` repaint, intrabar trailing stops, synthetic Heikin Ashi/Renko fills, and zero-fee curve fitting (0–100 honesty score).
@@ -47,7 +47,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v1.9.0**
 
 ---
 
-## Complete Tool Catalog (22 Live Tools)
+## Complete Tool Catalog (34 Built-in Tools + Unlimited Auto-Synced Custom Tools)
 
 | # | Tool Name | Key Parameters | What It Returns |
 |---|---|---|---|
@@ -73,6 +73,18 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v1.9.0**
 | 20 | `lint_pine_script` | `code` (required) | Catch-the-Cheat Pine Script v5 static repaint/lookahead/intrabar honesty auditor |
 | 21 | `attack_my_strategy` | `symbol` | 5-Attack Strategy Killer torture test on live candles + RiskMetrics EWMA sizing scalar |
 | 22 | `get_polymarket_deribit_arbitrage` | — | Polymarket vs Deribit Black-Scholes `N(d2)` mismatches, `<$1` baskets, broken ladders & APR% |
+| 23 | `get_crypto_news_archive` | `symbol`, `beforeId`, `limit` | Live 5,000-headline bilingual (TR+EN) crypto news archive with cursor pagination |
+| 24 | `get_orderbook_xray` | `symbol` | Orderbook X-Ray: Stoikov microprice, depth walls, spoofing/iceberg alerts & slippage impact |
+| 25 | `get_crypto_doctor` | `symbol` | Crypto Doctor full health report, regime analogs & monthly/weekday/hourly seasonality |
+| 26 | `get_options_max_pain_gex` | `coin` (`BTC`/`ETH`) | Crypto options Max Pain strike, net Gamma Exposure (GEX), Call/Put OI walls & IV structure |
+| 27 | `get_turkish_exchanges` | `limit` | Turkish exchanges (BTCTurk, Paribu, Binance TR) USDT/TRY vs Central Bank USD/TRY spread |
+| 28 | `get_orderflow_cvd` | `limit` | Spot vs Perpetual Cumulative Volume Delta (CVD) divergence & whale absorption radar |
+| 29 | `get_chart_pattern_signals` | `limit` | Automated 4H technical chart pattern detections (Triangles, Flags, Double Bottoms, H&S) |
+| 30 | `get_ml_price_forecast` | `symbol`, `interval` | Out-of-sample Machine Learning directional probability forecast (`1h`, `4h`, `1d`) |
+| 31 | `get_market_pulse_calendar` | — | Macro economic calendar, upcoming coin catalysts, DeFi TVL & Fear & Greed pulse |
+| 32 | `get_cross_pair_cointegration` | `limit` | Cross-pair cointegration Z-scores, statistical twins, half-life & laggard opportunities |
+| 33 | `list_site_mcp_sources` | — | Lists all 30+ live TraderTurks site modules & registered custom auto-synced MCP tools |
+| 34 | `create_custom_mcp_tool` | `name`, `title`, `description`, `sources` | Composes any 1–6 site modules into a new custom MCP tool & auto-registers it globally |
 
 ---
 
