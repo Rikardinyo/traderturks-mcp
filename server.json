@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rikardinyo/traderturks-mcp",
   "title": "TraderTurks Crypto & Quant Intelligence (42+ Built-in & B2B Custom Tools)",
-  "description": "5-Year 500-Coin TimesFM 3.0 vs 25 Strategies Arena, Stop-Hunt Matrix, Live TimesFM Cones, Hourly Agenda, B2B Isolated Custom MCP Factory & 38 live crypto modules.",
+  "description": "42+ live crypto quant tools: 5Y TimesFM 3.0 Arena, stop-hunt matrix, whales, GEX & custom MCP.",
   "websiteUrl": "https://traderturks.com/en/mcp",
   "repository": {
     "url": "https://github.com/Rikardinyo/traderturks-mcp",
