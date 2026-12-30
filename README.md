@@ -11,7 +11,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-8b5cf6.svg)](./package.json)
 [![MCP Protocol](https://img.shields.io/badge/MCP-JSON--RPC%202.0-f59e0b.svg)](https://modelcontextprotocol.io)
 [![Live Portal](https://img.shields.io/badge/Live%20Portal-traderturks.com%2Fen%2Fmcp-ef4444.svg)](https://traderturks.com/en/mcp)
-[![Glama MCP](https://glama.ai/mcp/servers/Rikardinyo/traderturks-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Rikardinyo/traderturks-mcp)
+[![Glama MCP](https://glama.ai/mcp/servers/@Rikardinyo/traderturks-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@Rikardinyo/traderturks-mcp)
+[![M8ven Score](https://m8ven.ai/badge/mcp/rikardinyo-traderturks-mcp-e4fhua?v=f3f785c274265597b5599bbba96270b8)](https://m8ven.ai/mcp/rikardinyo-traderturks-mcp-e4fhua?s=readme)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-Active-10b981.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=traderturks)
 
 ---
