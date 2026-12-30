@@ -1,7 +1,7 @@
 {
   "name": "traderturks-mcp",
-  "version": "2.0.0",
-  "description": "34+ Built-in & Auto-Synced Custom Crypto Quant MCP Server: Dynamic Custom MCP Factory (compose any 1-6 site modules & auto-sync globally), Orderbook X-Ray & Stoikov Microprice, Crypto Doctor, Options Max Pain & GEX, Turkish Exchanges USDT/TRY Spread, Spot/Perp CVD, Chart Signals, ML Lab, Cross-Pair Cointegration, Polymarket × Deribit N(d2), Pine Catch-the-Cheat linter, 5-Attack Strategy Killer, ICT/SMC, Hyperliquid whales & 5,000 bilingual news.",
+  "version": "2.1.0",
+  "description": "39+ Built-in & Auto-Synced Custom Crypto Quant MCP Server: Google Research TimesFM 3.0 Multivariate 12-bar Cones & Leverage Shield, Hourly Crypto Agenda & 48H Archive, Global Macro Liquidity (TGA/SOFR/VIX), 5-TF Liquidation Scanner, Verified Calls, 4-Brain AI Consensus, Dynamic Custom MCP Factory (compose any 1-6 of 35 site modules & auto-sync globally), Orderbook X-Ray, Options Max Pain & GEX, Polymarket × Deribit N(d2), Pine linter & Hyperliquid whales.",
   "type": "module",
   "bin": {
     "traderturks-mcp": "./index.mjs"
@@ -34,6 +34,9 @@
     "bitcoin-cycle",
     "altcoin-season",
     "open-interest",
+    "timesfm",
+    "timesfm-3",
+    "forecast",
     "claude",
     "cursor",
     "ai-agent",

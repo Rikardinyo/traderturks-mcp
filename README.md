@@ -1,10 +1,10 @@
 <div align="center">
 
-# TraderTurks Crypto & Quant Intelligence MCP Server (v2.0.0 — 34+ Built-in & Auto-Synced Custom Tools)
+# TraderTurks Crypto & Quant Intelligence MCP Server (v2.1.0 — 39+ Built-in & Auto-Synced Custom Tools)
 
-**Real-time Crypto, Derivatives, On-Chain, Prediction Market, Microstructure & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
+**Real-time Crypto, TimesFM 3.0 Multivariate AI Cones, Hourly Agenda, Derivatives, On-Chain, Prediction Market, Microstructure & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
 
-*Auto-Syncing Custom MCP Factory (`create_custom_mcp_tool`) · Orderbook X-Ray & Stoikov Microprice · Crypto Doctor · Options Max Pain & GEX · Turkish Exchanges USDT/TRY Spread · Spot vs Perp CVD · Chart Pattern Signals · ML Lab · Cross-Pair Cointegration · Bilingual 5,000-Headline News & Sentiment · Polymarket × Deribit N(d2) Arbitrage · Catch-the-Cheat Pine Linter · 5-Attack Strategy Killer · ICT/SMC Smart Money X-Ray · Hyperliquid Whales & L1/HyperEVM Ecosystem · 24/7 FX/RWA/Macro Perps · 9-Exchange Spot Arbitrage · 7-Venue Funding Arbitrage · 12 BTC Cycle Peak Signals · Coinbase Premium · Altcoin Season · Unusual OI Radar · 3-Brain AI Consensus · Official Fear & Greed*
+*TimesFM 3.0 Multivariate Cones & Leverage Shield (`get_timesfm_v3_forecast`) · Hourly Crypto Agenda & 48H Archive (`get_hourly_market_agenda`) · Global Macro Liquidity (US TGA, SOFR, VIX/VIX3M & 6-Rule Desk) · 5-TF Liquidation Scanner · Verified Trade Calls Leaderboard · 4-Brain AI Consensus · Auto-Syncing Custom MCP Factory (`create_custom_mcp_tool`) · Orderbook X-Ray & Stoikov Microprice · Crypto Doctor · Options Max Pain & GEX · Turkish Exchanges USDT/TRY Spread · Spot vs Perp CVD · Chart Pattern Signals · ML Lab · Cross-Pair Cointegration · Bilingual 5,000-Headline News & Sentiment · Polymarket × Deribit N(d2) Arbitrage · Catch-the-Cheat Pine Linter · 5-Attack Strategy Killer · ICT/SMC Smart Money X-Ray · Hyperliquid Whales & L1/HyperEVM Ecosystem · 24/7 FX/RWA/Macro Perps · 9-Exchange Spot Arbitrage · 7-Venue Funding Arbitrage · 12 BTC Cycle Peak Signals · Coinbase Premium · Altcoin Season · Unusual OI Radar · Official Fear & Greed*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3b82f6.svg)](https://nodejs.org)
@@ -32,9 +32,13 @@
 
 ---
 
-## Why TraderTurks MCP v2.0.0?
+## Why TraderTurks MCP v2.1.0?
 
-Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.0.0** gives your AI agent **34+ institutional-grade market, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
+Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.1.0** gives your AI agent **39+ institutional-grade market, TimesFM 3.0 multivariate forecasting, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 of 35 live site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
+
+- **Google Research TimesFM 3.0 Multivariate Cones & Dynamic Leverage Shield (`get_timesfm_v3_forecast`):** 12-bar multivariate candlestick forecasts (price + volume + OI + funding + sentiment + session covariates), P10/P50/P90 probability cones, breakout anomalies, BTC-relative rotation alpha, dynamic safe-leverage shield & A+/A/B/C AI predictability grades. *(Free tier: BTCUSDT & ETHUSDT 1h + summary; Premium: 15m Top 10, 1h Top 50, 1d Top 500.)*
+- **Hourly Crypto Agenda & 48-Hour Archive (`get_hourly_market_agenda`):** #BTC 1H technical support/resistance structure, top 1H liquid gainers & losers, 1H liquidation & CVD pulse, Turkish USDT/TRY spread, last-1H sentimental news score (-100..+100), TimesFM 3.0 12H cone & 48H archive.
+- **Global Macro Liquidity & 6-Rule Desk (`get_global_macro_liquidity`):** Official US Treasury TGA, NY Fed SOFR/EFFR/ON RRP, CBOE VIX/VIX3M stress ratio, Crypto Arms TRIN & live 6-Rule Global Desk IN/OUT regime.
 
 - **Polymarket × Deribit Implied-Probability Arbitrage (`get_polymarket_deribit_arbitrage`):** Compares live Polymarket crypto contracts against institutional Deribit Black-Scholes `N(d2)` option probabilities, detects sub-\$1.00 outcome baskets, broken strike ladders, and ranks opportunities by annualized locked-capital APR% with Half/Quarter-Kelly sizing.
 - **Pine Script Catch-the-Cheat Honesty Auditor (`lint_pine_script`):** Static 10-rule honesty linter catching `lookahead_on`, unshifted `request.security()` repaint, intrabar trailing stops, synthetic Heikin Ashi/Renko fills, and zero-fee curve fitting (0–100 honesty score).
@@ -47,7 +51,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.0.0**
 
 ---
 
-## Complete Tool Catalog (34 Built-in Tools + Unlimited Auto-Synced Custom Tools)
+## Complete Tool Catalog (39 Built-in Tools + Unlimited Auto-Synced Custom Tools)
 
 | # | Tool Name | Key Parameters | What It Returns |
 |---|---|---|---|
@@ -63,7 +67,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.0.0**
 | 10 | `get_funding_arbitrage` | — | 7-venue delta-neutral perpetual funding spreads & Spot+Perp Cash & Carry APR |
 | 11 | `get_unusual_oi_radar` | — | Unusual OI explosion anomalies & Top Whale vs Global Retail L/S positioning delta |
 | 12 | `get_news_sentiment` | `symbol` (optional) | Clean crypto-only news sentiment (-100..+100) & verified ticker-tagged headlines |
-| 13 | `get_ai_consensus` | `symbol` (optional) | 3-Brain AI Consensus (News Sentiment + ML Probability + CVD/Whale Orderflow) |
+| 13 | `get_ai_consensus` | `symbol` (optional) | 4-Brain AI Consensus (News Sentiment + ML Probability + CVD/Whale + TimesFM 3.0) |
 | 14 | `get_smart_money_ict` | `symbol`, `timeframe` | ICT/SMC BOS/CHoCH, liquidity sweeps, FVGs, Order Blocks, OTE & 400-pt scorecard |
 | 15 | `get_market_maker_risk` | `symbol` | All-history true floor, distribution days, pump-and-dump rejections & 0–100 MM risk |
 | 16 | `get_rocket_breakouts` | `limit`, `minScore` | Pre-breakout Bollinger squeeze + ADX + quiet RVOL + 4H OI scanner with trigger/stop/target |
@@ -83,8 +87,13 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.0.0**
 | 30 | `get_ml_price_forecast` | `symbol`, `interval` | Out-of-sample Machine Learning directional probability forecast (`1h`, `4h`, `1d`) |
 | 31 | `get_market_pulse_calendar` | — | Macro economic calendar, upcoming coin catalysts, DeFi TVL & Fear & Greed pulse |
 | 32 | `get_cross_pair_cointegration` | `limit` | Cross-pair cointegration Z-scores, statistical twins, half-life & laggard opportunities |
-| 33 | `list_site_mcp_sources` | — | Lists all 30+ live TraderTurks site modules & registered custom auto-synced MCP tools |
+| 33 | `list_site_mcp_sources` | — | Lists all 35 live TraderTurks site modules & registered custom auto-synced MCP tools |
 | 34 | `create_custom_mcp_tool` | `name`, `title`, `description`, `sources` | Composes any 1–6 site modules into a new custom MCP tool & auto-registers it globally |
+| 35 | `get_timesfm_v3_forecast` | `symbol`, `interval` (`15m`/`1h`/`1d`) | TimesFM 3.0 multivariate 12-bar cones, anomalies, BTC rotation alpha, leverage shield & grades |
+| 36 | `get_hourly_market_agenda` | `hourTimestamp` (optional) | Hourly #BTC 1H technical outlook, 1H top gainers/losers, 1H sentiment & 48H archive |
+| 37 | `get_global_macro_liquidity` | — | Official US TGA, NY Fed SOFR/EFFR/ON RRP, CBOE VIX/VIX3M stress & 6-Rule Global Desk |
+| 38 | `get_verified_calls_leaderboard` | `limit` | Immutable verified crypto trade calls (entry/stop/TP/PnL) & analyst leaderboard |
+| 39 | `get_liquidation_scanner` | `limit` | Live 5-timeframe (`1m`/`5m`/`15m`/`1h`/`4h`) futures forced liquidation scanner |
 
 ---
 

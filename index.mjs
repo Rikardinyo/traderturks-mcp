@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto & Quant Intelligence MCP Server v2.0.0 (Zero-dependency JSON-RPC 2.0 over stdio — 34+ Built-in & Auto-Synced Custom Tools).
-   - Free tier (no API key): 15 req/hour preview data.
-   - Premium tier (TRADERTURKS_API_KEY=tt_live_...): 300 req/min full market depth + Custom MCP Builder (`create_custom_mcp_tool`).
+/* TraderTurks Crypto & Quant Intelligence MCP Server v2.1.0 (Zero-dependency JSON-RPC 2.0 over stdio — 39+ Built-in & Auto-Synced Custom Tools).
+   - Free tier (no API key): 15 req/hour preview data (incl. TimesFM 3.0 BTC/ETH 1h & Hourly Agenda preview).
+   - Premium tier (TRADERTURKS_API_KEY=tt_live_...): 300 req/min full market depth (500-coin TimesFM 3.0 15m/1h/1d, 48h agenda archive) + Custom MCP Builder (`create_custom_mcp_tool`).
    Docs in 13 languages: https://traderturks.com/en/mcp */
 
 import readline from "node:readline";
@@ -145,14 +145,14 @@ const TOOLS = [
   {
     name: "get_ai_consensus",
     description:
-      "Returns the 3-Brain Crypto AI Market Consensus combining Clean News Sentiment (-100..+100), ML upside probability (%), and Spot/Perp CVD + Whale positioning into 3/3 alignment verdicts.",
+      "Returns the 4-Brain Crypto AI Market Consensus combining Clean News Sentiment (-100..+100), ML upside probability (%), Spot/Perp CVD + Whale positioning, and Google Research TimesFM 3.0 multivariate cone bias into 4/4 alignment verdicts.",
     inputSchema: {
       type: "object",
       properties: {
         symbol: { type: "string", description: "Optional coin ticker like BTC, ETH, SOL." },
       },
     },
-    annotations: { title: "3-Brain Crypto AI Consensus", ...READONLY_ANNOTATIONS },
+    annotations: { title: "4-Brain Crypto AI Consensus", ...READONLY_ANNOTATIONS },
   },
   {
     name: "get_smart_money_ict",
@@ -386,6 +386,62 @@ const TOOLS = [
     },
     annotations: { title: "Create & Auto-Register Custom MCP Tool", readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
+  {
+    name: "get_timesfm_v3_forecast",
+    description:
+      "Returns Google Research TimesFM 3.0 (330M) native multivariate 12-bar candlestick forecast, P10/P50/P90 probability cone, breakout anomalies, BTC-relative 12-bar rotation alpha, dynamic safe-leverage shield & A+/A/B/C AI predictability grades. Free tier: BTCUSDT & ETHUSDT 1h + summary preview; Premium API key: full 15m (Top 10), 1h (Top 50), 1d (Top 500).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Optional USDT pair (e.g. BTCUSDT, ETHUSDT, SOLUSDT). Omit for full market anomaly/rotation/grade summary." },
+        interval: { type: "string", description: "Timeframe: 15m, 1h, or 1d (default: 1h; Free tier unlocks BTCUSDT/ETHUSDT 1h)." },
+      },
+    },
+    annotations: { title: "TimesFM 3.0 Multivariate Forecast & Cone", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_hourly_market_agenda",
+    description:
+      "Returns the TraderTurks Hourly Crypto Agenda (/gundem & /en/agenda): #BTC 1-Hour technical support/resistance structure, top 1-hour liquid gainers & losers, 1H liquidation & CVD pulse, Turkish USDT/TRY spread, last-1H sentimental news score (-100..+100), TimesFM 3.0 12H cone & 48-hour historical timeline. Free tier: live preview; Premium: full 5+5 movers, all sentimental headlines & 48H archive.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        hourTimestamp: { type: "number", description: "Optional Unix ms hour timestamp from the 48-hour archive (Premium)." },
+      },
+    },
+    annotations: { title: "Hourly Crypto Agenda & 1H Technical Outlook", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_global_macro_liquidity",
+    description:
+      "Returns official US macro liquidity and volatility stress metrics (US Treasury TGA, NY Fed SOFR/EFFR/ON RRP, CBOE VIX/VIX3M term structure, Crypto Arms TRIN) alongside the live 6-Rule Global Desk IN/OUT regime switch.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { title: "Global Macro Liquidity & 6-Rule Desk", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_verified_calls_leaderboard",
+    description:
+      "Returns immutable verified crypto trade calls (entry, stop-loss, TP1/TP2, live PnL & outcome status) and top verified analysts ranked by live performance.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max calls to return (Free: 6, Premium: 1-60, default 24)." },
+      },
+    },
+    annotations: { title: "Verified Crypto Trade Calls & Leaderboard", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_liquidation_scanner",
+    description:
+      "Returns the live 5-timeframe (1m, 5m, 15m, 1h, 4h) Binance Futures forced liquidation scanner showing exact USD wiped per contract and dominant liquidated side.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", description: "Max contracts to return (Free: 8, Premium: 1-100, default 30)." },
+      },
+    },
+    annotations: { title: "5-Timeframe Live Liquidation Scanner", ...READONLY_ANNOTATIONS },
+  },
 ];
 
 const ORIGIN_HEADER = (process.env.TRADERTURKS_ORIGIN || "").trim();
@@ -395,7 +451,7 @@ async function fetchRemoteToolsList() {
     const headers = {
       "content-type": "application/json",
       accept: "application/json",
-      "user-agent": "traderturks-mcp/2.0.0",
+      "user-agent": "traderturks-mcp/2.1.0",
       ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
       ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
     };
@@ -471,7 +527,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "traderturks-mcp", version: "2.0.0" },
+          serverInfo: { name: "traderturks-mcp", version: "2.1.0" },
         },
       });
     } else if (method === "ping") {
