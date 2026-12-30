@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rikardinyo/traderturks-mcp",
-  "title": "TraderTurks Crypto & Quant Intelligence (39+ Built-in & Custom Tools)",
-  "description": "TimesFM 3.0 multivariate cones, Hourly Crypto Agenda, Global Macro Liquidity, 5-TF Liquidation Scanner, Auto-syncing Custom MCP Factory & 35 live crypto modules.",
+  "title": "TraderTurks Crypto & Quant Intelligence (42+ Built-in & B2B Custom Tools)",
+  "description": "5-Year 500-Coin TimesFM 3.0 vs 25 Strategies Arena, Stop-Hunt Matrix, Live TimesFM Cones, Hourly Agenda, B2B Isolated Custom MCP Factory & 38 live crypto modules.",
   "websiteUrl": "https://traderturks.com/en/mcp",
   "repository": {
     "url": "https://github.com/Rikardinyo/traderturks-mcp",
     "source": "github"
   },
-  "version": "2.1.0",
+  "version": "2.2.0",
   "remotes": [
     {
       "type": "streamable-http",

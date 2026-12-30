@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto & Quant Intelligence MCP Server v2.1.0 (Zero-dependency JSON-RPC 2.0 over stdio — 39+ Built-in & Auto-Synced Custom Tools).
-   - Free tier (no API key): 15 req/hour preview data (incl. TimesFM 3.0 BTC/ETH 1h & Hourly Agenda preview).
-   - Premium tier (TRADERTURKS_API_KEY=tt_live_...): 300 req/min full market depth (500-coin TimesFM 3.0 15m/1h/1d, 48h agenda archive) + Custom MCP Builder (`create_custom_mcp_tool`).
+/* TraderTurks Crypto & Quant Intelligence MCP Server v2.2.0 (Zero-dependency JSON-RPC 2.0 over stdio — 42+ Built-in & B2B Isolated Custom Tools).
+   - Free tier (no API key): 15 req/hour preview data.
+   - Personal Premium (TRADERTURKS_API_KEY=tt_live_...): 60 req/min personal depth.
+   - Startup ($99/mo, 300 req/min, 1 Domain Lock, 3 isolated custom MCP tools) & Institutional White-Label ($299/mo, 1,000 req/min, 5 Domain Locks, 10 isolated custom MCP tools).
    Docs in 13 languages: https://traderturks.com/en/mcp */
 
 import readline from "node:readline";
@@ -442,6 +443,46 @@ const TOOLS = [
     },
     annotations: { title: "5-Timeframe Live Liquidation Scanner", ...READONLY_ANNOTATIONS },
   },
+  {
+    name: "get_timesfm_5y_research",
+    description:
+      "Returns the 5-Year x 7-Timeframe x 500-Coin TimesFM 3.0 zero-leakage research atlas: per-coin AI grades (A+/A/B/C), BTC -5% crash beta (Fortress/Spring/Glass), breakout fakeout criminal record, and 3-sigma shock continuation memory.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Optional USDT pair (e.g. BTCUSDT, SOLUSDT) for full 5-year coin autopsy." },
+        interval: { type: "string", description: "1m, 5m, 15m, 30m, 1h, 4h, or 1d (default: 1h)." },
+        limit: { type: "number", description: "Max coins for leaderboard (Free: 10, Premium/B2B: up to 500)." },
+      },
+    },
+    annotations: { title: "5-Year 500-Coin TimesFM 3.0 Research Atlas", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_25_strategy_benchmark",
+    description:
+      "Returns the fee-adjusted (0.24% round-trip) $10,000 bankroll benchmark comparing 25 competing trading strategies (RSI, MACD, SuperTrend, Ichimoku, ICT FVG, SMC BOS, ORB, 23-Voting, Buy-Hold) against Google Research TimesFM 3.0.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Optional USDT pair for coin-specific 25-strategy ranking." },
+        interval: { type: "string", description: "1m, 5m, 15m, 30m, 1h, 4h, or 1d (default: 1h)." },
+      },
+    },
+    annotations: { title: "25 Strategies vs. TimesFM 3.0 Fee-Adjusted Arena", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_stop_hunt_matrix",
+    description:
+      "Returns Asia/London/New York session stop-hunt adverse excursion risk, 10x leverage liquidation probability (even when right on direction), safe max leverage ceiling, and 7x24 weekday/hour heatmap across 500 crypto pairs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "Optional USDT pair (e.g. BTCUSDT, SOLUSDT) for full 7x24 matrix." },
+        interval: { type: "string", description: "1m, 5m, 15m, 30m, 1h, 4h, or 1d (default: 1h)." },
+      },
+    },
+    annotations: { title: "Session Stop-Hunt, 10x Rekt & 7x24 Heatmap", ...READONLY_ANNOTATIONS },
+  },
 ];
 
 const ORIGIN_HEADER = (process.env.TRADERTURKS_ORIGIN || "").trim();
@@ -451,7 +492,7 @@ async function fetchRemoteToolsList() {
     const headers = {
       "content-type": "application/json",
       accept: "application/json",
-      "user-agent": "traderturks-mcp/2.1.0",
+      "user-agent": "traderturks-mcp/2.2.0",
       ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
       ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
     };
@@ -527,7 +568,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "traderturks-mcp", version: "2.1.0" },
+          serverInfo: { name: "traderturks-mcp", version: "2.2.0" },
         },
       });
     } else if (method === "ping") {
