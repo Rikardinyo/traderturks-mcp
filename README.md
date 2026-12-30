@@ -15,6 +15,8 @@
 [![M8ven Score](https://m8ven.ai/badge/mcp/rikardinyo-traderturks-mcp-e4fhua?v=f3f785c274265597b5599bbba96270b8)](https://m8ven.ai/mcp/rikardinyo-traderturks-mcp-e4fhua?s=readme)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-Active-10b981.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=traderturks)
 
+[![TraderTurks Crypto Intelligence MCP server](https://mcprush.com/badge/traderturks-crypto-intelligence-mcp/card.svg)](https://mcprush.com/to/traderturks-crypto-intelligence-mcp?ref=badge)
+
 ---
 
 ### 🔍 Try Online & Connect via Remote Streamable HTTP (`0` Local Install)
