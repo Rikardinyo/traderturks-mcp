@@ -1,6 +1,6 @@
 <div align="center">
 
-# TraderTurks Crypto & Quant Intelligence MCP Server (v2.2.0 — 42+ Built-in & B2B Isolated Custom Tools)
+# TraderTurks Crypto & Quant Intelligence MCP Server (v2.2.0 — 43 Built-in & B2B Isolated Custom Tools)
 
 **Real-time Crypto, TimesFM 3.0 Multivariate AI Cones, Hourly Agenda, Derivatives, On-Chain, Prediction Market, Microstructure & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
 
@@ -35,9 +35,9 @@
 
 ---
 
-## Why TraderTurks MCP v2.1.0?
+## Why TraderTurks MCP v2.2.0?
 
-Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.1.0** gives your AI agent **39+ institutional-grade market, TimesFM 3.0 multivariate forecasting, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 of 35 live site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
+Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.2.0** gives your AI agent **43 institutional-grade market, TimesFM 3.0 multivariate forecasting, 5-year 500-coin benchmark, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 of 35 live site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
 
 - **Google Research TimesFM 3.0 Multivariate Cones & Dynamic Leverage Shield (`get_timesfm_v3_forecast`):** 12-bar multivariate candlestick forecasts (price + volume + OI + funding + sentiment + session covariates), P10/P50/P90 probability cones, breakout anomalies, BTC-relative rotation alpha, dynamic safe-leverage shield & A+/A/B/C AI predictability grades. *(Free tier: BTCUSDT & ETHUSDT 1h + summary; Premium: 15m Top 10, 1h Top 50, 1d Top 500.)*
 - **Hourly Crypto Agenda & 48-Hour Archive (`get_hourly_market_agenda`):** #BTC 1H technical support/resistance structure, top 1H liquid gainers & losers, 1H liquidation & CVD pulse, Turkish USDT/TRY spread, last-1H sentimental news score (-100..+100), TimesFM 3.0 12H cone & 48H archive.
@@ -54,7 +54,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.1.0**
 
 ---
 
-## Complete Tool Catalog (42 Built-in Tools + B2B Isolated Custom Tools)
+## Complete Tool Catalog (43 Live Tools + B2B Isolated Custom Tools)
 
 | # | Tool Name | Key Parameters | What It Returns |
 |---|---|---|---|
@@ -100,6 +100,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.1.0**
 | 40 | `get_timesfm_5y_research` | `symbol`, `interval`, `limit` | 5-Year 500-Coin TimesFM 3.0 AI Atlas (`A+/A/B/C`), BTC -5% crash beta (Fortress/Spring/Glass), fakeouts & 3σ shock memory |
 | 41 | `get_25_strategy_benchmark` | `symbol`, `interval` | Fee-adjusted (0.24%) $10,000 bankroll leaderboard comparing 25 technical/ICT strategies vs. TimesFM 3.0 |
 | 42 | `get_stop_hunt_matrix` | `symbol`, `interval` | Asia/London/NY stop-hunt tail risk, 10x liquidation probability, safe leverage ceiling & 7×24 hour heatmap |
+| 43 | `get_oyuncu_kripto_bulteni` | — | Live composite crypto briefing combining key market signals, sentiment & macro pulse |
 
 ---
 
@@ -108,7 +109,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.1.0**
 | Tier | Price | Rate & Monthly Quota | Commercial Rights & Domain Locks | Isolated Custom MCP Factory |
 |---|---|---|---|---|
 | **Free (Preview)** | **$0** | 15 req/hr (IP) | Preview only (no commercial use) | — |
-| **Personal Premium** | Included in Site Premium | **60 req/min** · 150k/mo | Personal AI agents only (non-commercial) | — (42+ built-in tools) |
+| **Personal Premium** | Included in Site Premium | **60 req/min** · 150k/mo | Personal AI agents only (non-commercial) | — (43 built-in tools) |
 | **Startup B2B** | **$99/mo** ($79/mo annual) | **300 req/min** · 500k/mo | Commercial apps/sites (*Powered by TraderTurks*) · **1 Domain/IP Lock** | **3 Isolated Custom MCP Tools** |
 | **Institutional B2B** | **$299/mo** (Enterprise $699+) | **1,000 req/min** · 3M/mo | **White-Label** (no attribution) · **5 Domain/IP Locks** + SLA | **10 Isolated Custom MCP Tools** |
 
@@ -122,7 +123,13 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.1.0**
 claude mcp add --transport http traderturks https://traderturks.com/api/mcp
 ```
 
-### Option B — Local Zero-Dependency Node.js (`stdio`, Node >= 18)
+### Option B — Instant Zero-Dependency Stdio (`npx` or `git clone`, Node >= 18)
+
+```bash
+npx -y github:Rikardinyo/traderturks-mcp
+```
+
+Or clone locally:
 
 ```bash
 git clone https://github.com/Rikardinyo/traderturks-mcp.git
@@ -146,7 +153,7 @@ node index.mjs
 }
 ```
 
-*(Omit `TRADERTURKS_API_KEY` for instant Free Tier: 15 requests/hour with zero signup. Add a personal `tt_live_...` key from [traderturks.com/en/mcp](https://traderturks.com/en/mcp) for 300 requests/minute and full 600+ coin depth.)*
+*(Omit `TRADERTURKS_API_KEY` for instant Free Tier: 15 requests/hour with zero signup. Add a personal `tt_live_...` key from [traderturks.com/en/mcp](https://traderturks.com/en/mcp) for **60 requests/minute** personal depth, or upgrade to Startup B2B for **300 requests/minute** and commercial domain-locked access.)*
 
 ---
 
