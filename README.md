@@ -1,6 +1,6 @@
 <div align="center">
 
-# TraderTurks Crypto & Quant Intelligence MCP Server (v2.3.0 — 46 Live Built-in & B2B Isolated Custom Tools)
+# TraderTurks Crypto, 24/7 TradFi & Quant Intelligence MCP Server (v2.4.0 — 49 Live Built-in & B2B Isolated Custom Tools)
 
 **Real-time Crypto, Footprint & TPO Market Profile, -100..+100 Order Flow Radar, Prompt-to-Pine v6 Compiler, TimesFM 3.0 Multivariate AI Cones, Hourly Agenda, Derivatives, On-Chain & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
 
@@ -58,7 +58,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 
 ---
 
-## Complete Tool Catalog (46 Live Tools + B2B Isolated Custom Tools)
+## Complete Tool Catalog (49 Live Tools + B2B Isolated Custom Tools)
 
 | # | Tool Name | Key Parameters | What It Returns |
 |---|---|---|---|
@@ -107,7 +107,10 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 | 43 | `get_footprint_tpo_profile` | `symbol`, `interval` | Footprint Bid×Ask clusters, stacked imbalances, TPO A-Z session profile, 70% VAH/VAL/POC & Naked POCs |
 | 44 | `get_flow_radar_session_clock` | `symbol` | -100..+100 Order Flow Radar gauge, L2 DOM liquidity walls & 14:00 UTC Stop-Hunt Session Clock |
 | 45 | `build_pine_v6_strategy` | `prompt`, `symbol`, `interval` | Compiles EN/TR prompts into `//@version=6` Pine Script, runs live backtest & 8-rule validation scorecard |
-| 46 | `get_oyuncu_kripto_bulteni` | — | Live composite crypto briefing combining key market signals, sentiment & macro pulse |
+| 46 | `get_tradfi_stocks_commodities` | `symbol`, `interval`, `limit` | 258+ 24/7 global stocks (`NVDA`/`TSLA`/`AAPL`/`OPENAI`), indices (`SPY`/`QQQ`), Gold (`XAU`) & Oil (`BZ`/`CL`) |
+| 47 | `get_options_vol_surface_blocks` | `coin` (`BTC`/`ETH`) | Options Volatility Surface (`ATM IV`, `25Δ RR25`, `BF25`), Deribit `DVOL` vs `RV30` (`VRP`) & live Block Tape |
+| 48 | `get_multi_exchange_oi_profile` | `symbol` | 5-venue global OI/volume/funding aggregate, 7D price-bucket Trapped OI & Delta profile, `P(x)` histogram & breaking wire |
+| 49 | `get_oyuncu_kripto_bulteni` | — | Live composite crypto briefing combining key market signals, sentiment & macro pulse |
 
 ---
 

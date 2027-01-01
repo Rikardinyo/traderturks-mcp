@@ -1,7 +1,7 @@
 {
   "name": "traderturks-mcp",
-  "version": "2.3.0",
-  "description": "46 Live Built-in & B2B Isolated Custom Crypto Quant MCP Tools: Footprint & TPO Market Profile, -100..+100 Order Flow Radar & Stop-Hunt Session Clock, No-Code Prompt-to-Pine v6 Strategy Compiler & 8-Rule Validator, 5-Year x 500-Coin TimesFM 3.0 vs 25 Strategies Arena, Live TimesFM 3.0 Cones, Hourly Agenda, Global Macro Liquidity, 4-Brain AI Consensus, Orderbook X-Ray, Options GEX, Polymarket x Deribit & Hyperliquid whales.",
+  "version": "2.4.0",
+  "description": "49 Live Crypto, 24/7 TradFi Stocks/Gold/Oil & Quant MCP Tools: 258+ Stocks/Indices/Metals/Oil Contracts, Options Vol Surface (RR25/BF25/DVOL/VRP) & Block Tape, 5-Venue Global OI & Price Trapped OI Profile, Footprint/TPO, Flow Radar, Prompt-to-Pine v6 Compiler, 5Y TimesFM 3.0 Arena & Hyperliquid whales.",
   "type": "module",
   "bin": {
     "traderturks-mcp": "./index.mjs"

@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rikardinyo/traderturks-mcp",
-  "title": "TraderTurks Crypto & Quant Intelligence (46 Live Built-in & B2B Custom Tools)",
-  "description": "46 live crypto quant tools: Footprint/TPO, Flow Radar, Pine v6 compiler, 5Y TimesFM 3.0 & whales.",
+  "title": "TraderTurks Crypto, 24/7 Stocks/Gold & Quant MCP (49 Live Tools)",
+  "description": "49 live tools: Crypto, 24/7 Stocks/Gold/Oil, Options IV Surface, 5-Venue OI, Footprint & TimesFM 3.",
   "websiteUrl": "https://traderturks.com/en/mcp",
   "repository": {
     "url": "https://github.com/Rikardinyo/traderturks-mcp",
     "source": "github"
   },
-  "version": "2.3.0",
+  "version": "2.4.0",
   "remotes": [
     {
       "type": "streamable-http",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto & Quant Intelligence MCP Server v2.3.0 (Zero-dependency JSON-RPC 2.0 over stdio — 46 Live Built-in & B2B Isolated Custom Tools).
+/* TraderTurks Crypto, TradFi & Quant Intelligence MCP Server v2.4.0 (Zero-dependency JSON-RPC 2.0 over stdio — 49 Live Built-in & B2B Isolated Custom Tools).
    - Free tier (no API key): 15 req/hour preview data.
    - Personal Premium (TRADERTURKS_API_KEY=tt_live_...): 60 req/min personal depth.
    - Startup ($99/mo, 300 req/min, 1 Domain Lock, 3 isolated custom MCP tools) & Institutional White-Label ($299/mo, 1,000 req/min, 5 Domain Locks, 10 isolated custom MCP tools).
@@ -526,6 +526,47 @@ const TOOLS = [
     },
     annotations: { title: "No-Code Prompt -> Pine Script v6 Compiler & Validator", ...READONLY_ANNOTATIONS },
   },
+  {
+    name: "get_tradfi_stocks_commodities",
+    description:
+      "Returns live 24/7 USDT-margined global equities (NVDA, TSLA, AAPL, MSFT, GOOGL, AMZN, META, PLTR, COIN, MSTR, OPENAI Pre-IPO), global indices (SPY S&P 500, QQQ Nasdaq 100, IWM, EWJ, EWY), precious metals (XAU Gold, XAG Silver, XPT, XPD, COPPER), and energy (BZ Brent Oil, CL WTI Oil, NATGAS) prices, 24h changes, 24h volumes, and optional OHLCV candles.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: {
+          type: "string",
+          description: "Optional TradFi ticker or symbol (e.g. XAUUSDT, NVDAUSDT, SPYUSDT, QQQUSDT, TSLAUSDT, BZUSDT, OPENAIUSDT) to include recent OHLCV candles.",
+        },
+        interval: { type: "string", description: "Optional candle timeframe when symbol is passed: 5m, 15m, 1h, 4h, or 1d (default: 1h)." },
+        limit: { type: "number", description: "Max contracts to list (Free: 15, Premium/B2B: up to 258)." },
+      },
+    },
+    annotations: { title: "24/7 Stocks, Indices, Gold, Oil & Pre-IPO (258+ Assets)", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_options_vol_surface_blocks",
+    description:
+      "Returns the institutional crypto Options Volatility Surface across expiries (ATM IV, 25-Delta Call/Put IV, 25-Delta Risk Reversal skew RR25, 25-Delta Butterfly BF25), official Deribit DVOL 30d implied volatility vs 30d realized volatility (Volatility Risk Premium VRP), and live institutional option block prints / tape.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        coin: { type: "string", description: "BTC or ETH (default: BTC)." },
+      },
+    },
+    annotations: { title: "Options Volatility Surface (RR25/BF25), VRP & Block Tape", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_multi_exchange_oi_profile",
+    description:
+      "Returns 5-exchange aggregated global perpetual Open Interest, 24h volume & funding bias (Binance, Bybit, OKX, Hyperliquid L1+HIP3, Deribit), plus a 7-day price-bucket Trapped Long/Short OI & Taker Volume Delta profile, historical probability percentile histogram P(x <= current), and real-time breaking market news wire.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "USDT pair for the 7-day price-bucket OI & Taker Delta profile (default: BTCUSDT; also supports ETHUSDT, SOLUSDT, XAUUSDT, NVDAUSDT, SPYUSDT)." },
+      },
+    },
+    annotations: { title: "5-Venue Global OI, Price OI Profile, P(x) Histogram & Wire", ...READONLY_ANNOTATIONS },
+  },
 ];
 
 const ORIGIN_HEADER = (process.env.TRADERTURKS_ORIGIN || "").trim();
@@ -535,7 +576,7 @@ async function fetchRemoteToolsList() {
     const headers = {
       "content-type": "application/json",
       accept: "application/json",
-      "user-agent": "traderturks-mcp/2.3.0",
+      "user-agent": "traderturks-mcp/2.4.0",
       ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
       ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
     };
@@ -559,7 +600,7 @@ async function callRemoteRpc(name, args = {}) {
   const headers = {
     "content-type": "application/json",
     accept: "application/json",
-    "user-agent": "traderturks-mcp/2.3.0",
+    "user-agent": "traderturks-mcp/2.4.0",
     ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
     ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
   };
@@ -611,7 +652,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "traderturks-mcp", version: "2.3.0" },
+          serverInfo: { name: "traderturks-mcp", version: "2.4.0" },
         },
       });
     } else if (method === "ping") {
