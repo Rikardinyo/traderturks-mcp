@@ -1,8 +1,8 @@
-# TraderTurks Crypto Intelligence MCP Server
+# TraderTurks Crypto Intelligence MCP Server (v2.3.0 — 46 Live Tools)
 
-> **OPEN SOURCE MCP · FREE + PREMIUM TIERS** · **CLAUDE · CURSOR · ANTIGRAVITY · WINDSURF**
+> **OPEN SOURCE MCP · FREE + PREMIUM + B2B TIERS** · **CLAUDE · CURSOR · ANTIGRAVITY · WINDSURF**
 
-Give any AI agent real-time Hyperliquid on-chain liquidation prices, 8-exchange arbitrage spreads, perpetual funding rates, and 0–100 crypto scores. Start free with zero API key, upgrade to Premium for 300 req/min & full market depth.
+Give any AI agent 46 live crypto quant tools: Footprint & TPO Market Profile (`get_footprint_tpo_profile`), -100..+100 Order Flow Radar & Stop-Hunt Clock (`get_flow_radar_session_clock`), Prompt-to-Pine v6 Compiler & Validator (`build_pine_v6_strategy`), Google TimesFM 3.0 12-bar cones, 5-Year 500-Coin AI Arena, Hyperliquid real liquidation whales, and 9-exchange arbitrage. Start free with zero API key (15 req/hr), upgrade to Personal Premium (60 req/min) or Startup/Enterprise B2B (300–1,000 req/min).
 
 ---
 
@@ -63,14 +63,26 @@ node index.mjs
 
 ---
 
-## Tools (6 Live Crypto Intelligence Endpoints)
+## Tools (16 Live Crypto Intelligence Endpoints)
 
 1. `get_hyperliquid_whales` — Hyperliquid on-chain whale positions & real liquidation prices
 2. `get_exchange_arbitrage` — Live spot spreads across 8 exchanges (Binance, Bybit, OKX, Gate, KuCoin, Bitget, MEXC, HTX)
 3. `get_crypto_scores` — 0–100 technical trend, RSI(14), RVOL & funding scores
 4. `get_funding_rates` — Extreme 8h perpetual funding rates & squeeze scores
-5. `get_liquidations` — Live 24h Binance Futures forced long & short liquidations
-6. `get_crypto_oi_history` — Binance Futures Open Interest history series
+5. `get_liquidations_24h` — Live 24h Binance Futures forced long & short liquidations
+6. `get_futures_oi_history` — Binance Futures Open Interest history series
+
+7. `get_btc_cycle_signals` — 12 Bitcoin bull-peak cycle indicators & monthly/quarterly returns
+8. `get_coinbase_premium` — Coinbase institutional premium, futures basis & stablecoin liquidity
+9. `get_altcoin_season` — Altcoin Season Index, 500+ pair breadth & sector rotation
+10. `get_funding_arbitrage` — Delta-neutral cross-exchange funding spreads & cash-and-carry APR
+11. `get_unusual_oi_radar` — Unusual OI explosion radar & whale vs retail long/short delta
+
+12. `get_news_sentiment` — Clean crypto-only news sentiment and verified headlines
+13. `get_ai_consensus` — 3-brain AI consensus (news + ML + orderflow)
+14. `get_smart_money_ict` — ICT/SMC X-Ray: BOS/CHoCH, FVG, order blocks, OTE, liquidity sweeps
+15. `get_market_maker_risk` — Market-maker distribution and true-floor risk
+16. `get_rocket_breakouts` — Pre-breakout Bollinger squeeze and volume scanner
 
 ---
 

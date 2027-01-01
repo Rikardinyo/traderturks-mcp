@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto & Quant Intelligence MCP Server v2.2.0 (Zero-dependency JSON-RPC 2.0 over stdio — 42+ Built-in & B2B Isolated Custom Tools).
+/* TraderTurks Crypto & Quant Intelligence MCP Server v2.3.0 (Zero-dependency JSON-RPC 2.0 over stdio — 46 Live Built-in & B2B Isolated Custom Tools).
    - Free tier (no API key): 15 req/hour preview data.
    - Personal Premium (TRADERTURKS_API_KEY=tt_live_...): 60 req/min personal depth.
    - Startup ($99/mo, 300 req/min, 1 Domain Lock, 3 isolated custom MCP tools) & Institutional White-Label ($299/mo, 1,000 req/min, 5 Domain Locks, 10 isolated custom MCP tools).
@@ -483,6 +483,49 @@ const TOOLS = [
     },
     annotations: { title: "Session Stop-Hunt, 10x Rekt & 7x24 Heatmap", ...READONLY_ANNOTATIONS },
   },
+  {
+    name: "get_footprint_tpo_profile",
+    description:
+      "Returns live institutional Footprint (Bid x Ask volume clusters, bar delta, POC, stacked directional imbalances) and TPO Market Profile (A-Z session letters, 70% Value Area VAH/VAL/POC, Initial Balance IB High/Low, Rotation Factor, and untouched Naked POC magnet rays) for any USDT crypto pair.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "USDT pair symbol, e.g. BTCUSDT, ETHUSDT, SOLUSDT (default: BTCUSDT)." },
+        interval: { type: "string", description: "Candle timeframe: 5m, 15m, 30m, 1h, or 4h (default: 15m)." },
+      },
+    },
+    annotations: { title: "Footprint Clusters & TPO Market Profile", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "get_flow_radar_session_clock",
+    description:
+      "Returns the live -100..+100 Order Flow Momentum Gauge (combining aggressive trade delta, L2 DOM book skew, Session VWAP & Value Area), top L2 DOM bid/ask liquidity walls, and the 5-Year Stop-Hunt Session Clock flagging active Asia/London/NY session progress and 14:00 UTC / 00:00 UTC institutional wick-trap windows.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string", description: "USDT pair symbol, e.g. BTCUSDT, ETHUSDT, SOLUSDT (default: BTCUSDT)." },
+      },
+    },
+    annotations: { title: "Flow Radar (-100..+100), DOM Walls & Stop-Hunt Clock", ...READONLY_ANNOTATIONS },
+  },
+  {
+    name: "build_pine_v6_strategy",
+    description:
+      "Compiles a plain English or Turkish trading strategy prompt into clean, executable TradingView / TraderTurks //@version=6 Pine Script code, immediately backtests it on live Binance candles with realistic fees, and returns an 8-rule institutional validation scorecard (sample size, profit factor cushion, split-half consistency, outlier concentration, overfitting risk, max drawdown, and weakest UTC hour).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        prompt: {
+          type: "string",
+          description:
+            "Natural-language strategy specification in English or Turkish (e.g. 'Long in New York session above VWAP when EMA 9/21 crosses up, skip 14:00 UTC stop-hunt hour, 1.5% stop, 3R target, breakeven').",
+        },
+        symbol: { type: "string", description: "USDT pair to run live validation backtest on (default: BTCUSDT)." },
+        interval: { type: "string", description: "Backtest candle interval: 15m, 1h, 4h, or 1d (default: 1h)." },
+      },
+    },
+    annotations: { title: "No-Code Prompt -> Pine Script v6 Compiler & Validator", ...READONLY_ANNOTATIONS },
+  },
 ];
 
 const ORIGIN_HEADER = (process.env.TRADERTURKS_ORIGIN || "").trim();
@@ -492,7 +535,7 @@ async function fetchRemoteToolsList() {
     const headers = {
       "content-type": "application/json",
       accept: "application/json",
-      "user-agent": "traderturks-mcp/2.2.0",
+      "user-agent": "traderturks-mcp/2.3.0",
       ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
       ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
     };
@@ -516,7 +559,7 @@ async function callRemoteRpc(name, args = {}) {
   const headers = {
     "content-type": "application/json",
     accept: "application/json",
-    "user-agent": "traderturks-mcp/2.0.0",
+    "user-agent": "traderturks-mcp/2.3.0",
     ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
     ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
   };
@@ -568,7 +611,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "traderturks-mcp", version: "2.2.0" },
+          serverInfo: { name: "traderturks-mcp", version: "2.3.0" },
         },
       });
     } else if (method === "ping") {

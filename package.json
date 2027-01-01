@@ -1,7 +1,7 @@
 {
   "name": "traderturks-mcp",
-  "version": "2.2.0",
-  "description": "42+ Built-in & B2B Isolated Custom Crypto Quant MCP Server: 5-Year x 500-Coin x 7-TF TimesFM 3.0 vs 25 Strategies Arena, Session Stop-Hunt & 7x24 Heatmap, 3-Sigma Shock Memory, Live TimesFM 3.0 Cones, Hourly Agenda, Global Macro Liquidity, 5-TF Liquidation Scanner, 4-Brain AI Consensus, Dynamic Custom MCP Factory (38 site modules), Orderbook X-Ray, Options GEX, Polymarket x Deribit & Hyperliquid whales.",
+  "version": "2.3.0",
+  "description": "46 Live Built-in & B2B Isolated Custom Crypto Quant MCP Tools: Footprint & TPO Market Profile, -100..+100 Order Flow Radar & Stop-Hunt Session Clock, No-Code Prompt-to-Pine v6 Strategy Compiler & 8-Rule Validator, 5-Year x 500-Coin TimesFM 3.0 vs 25 Strategies Arena, Live TimesFM 3.0 Cones, Hourly Agenda, Global Macro Liquidity, 4-Brain AI Consensus, Orderbook X-Ray, Options GEX, Polymarket x Deribit & Hyperliquid whales.",
   "type": "module",
   "bin": {
     "traderturks-mcp": "./index.mjs"
@@ -24,6 +24,11 @@
     "polymarket",
     "deribit",
     "pine-script",
+    "pine-v6",
+    "footprint",
+    "market-profile",
+    "tpo",
+    "orderflow",
     "quant",
     "backtest",
     "whales",
