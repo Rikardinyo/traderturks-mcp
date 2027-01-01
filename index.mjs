@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* TraderTurks Crypto, TradFi & Quant Intelligence MCP Server v2.4.0 (Zero-dependency JSON-RPC 2.0 over stdio — 49 Live Built-in & B2B Isolated Custom Tools).
+/* TraderTurks Crypto, TradFi, On-Chain & Quant Intelligence MCP Server v2.5.0 (Zero-dependency JSON-RPC 2.0 over stdio — 50 Live Built-in & B2B Isolated Custom Tools).
    - Free tier (no API key): 15 req/hour preview data.
    - Personal Premium (TRADERTURKS_API_KEY=tt_live_...): 60 req/min personal depth.
    - Startup ($99/mo, 300 req/min, 1 Domain Lock, 3 isolated custom MCP tools) & Institutional White-Label ($299/mo, 1,000 req/min, 5 Domain Locks, 10 isolated custom MCP tools).
@@ -567,6 +567,16 @@ const TOOLS = [
     },
     annotations: { title: "5-Venue Global OI, Price OI Profile, P(x) Histogram & Wire", ...READONLY_ANNOTATIONS },
   },
+  {
+    name: "get_onchain_reserves_etf_flows",
+    description:
+      "Returns live L1 On-Chain CEX Proof-of-Reserves 1D/7D shifts (DefiLlama), global stablecoin mint/burn supply (USDT, USDC, USDe, DAI), BTC & ETH daily active addresses/transactions (CoinMetrics), Bitcoin network hashrate/difficulty/mempool fees (Mempool.space), and US Spot BTC & ETH ETF market prices & dollar trading volumes (IBIT, FBTC, BITB, ARKB, GBTC, ETHA, FETH, ETHE).",
+    inputSchema: {
+      type: "object",
+      properties: {},
+    },
+    annotations: { title: "L1 On-Chain Reserves, Stablecoins, Hashrate & US Spot ETFs", ...READONLY_ANNOTATIONS },
+  },
 ];
 
 const ORIGIN_HEADER = (process.env.TRADERTURKS_ORIGIN || "").trim();
@@ -576,7 +586,7 @@ async function fetchRemoteToolsList() {
     const headers = {
       "content-type": "application/json",
       accept: "application/json",
-      "user-agent": "traderturks-mcp/2.4.0",
+      "user-agent": "traderturks-mcp/2.5.0",
       ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
       ...(ORIGIN_HEADER ? { origin: ORIGIN_HEADER } : {}),
     };
@@ -652,7 +662,7 @@ rl.on("line", async (line) => {
         result: {
           protocolVersion: "2025-03-26",
           capabilities: { tools: { listChanged: true } },
-          serverInfo: { name: "traderturks-mcp", version: "2.4.0" },
+          serverInfo: { name: "traderturks-mcp", version: "2.5.0" },
         },
       });
     } else if (method === "ping") {

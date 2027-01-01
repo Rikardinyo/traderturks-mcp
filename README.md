@@ -1,6 +1,6 @@
 <div align="center">
 
-# TraderTurks Crypto, 24/7 TradFi & Quant Intelligence MCP Server (v2.4.0 — 49 Live Built-in & B2B Isolated Custom Tools)
+# TraderTurks Crypto, 24/7 TradFi, On-Chain & Quant MCP Server (v2.5.0 — 50 Live Built-in & B2B Tools)
 
 **Real-time Crypto, Footprint & TPO Market Profile, -100..+100 Order Flow Radar, Prompt-to-Pine v6 Compiler, TimesFM 3.0 Multivariate AI Cones, Hourly Agenda, Derivatives, On-Chain & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
 
@@ -58,7 +58,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 
 ---
 
-## Complete Tool Catalog (49 Live Tools + B2B Isolated Custom Tools)
+## Complete Tool Catalog (50 Live Tools + B2B Isolated Custom Tools)
 
 | # | Tool Name | Key Parameters | What It Returns |
 |---|---|---|---|
@@ -110,7 +110,8 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 | 46 | `get_tradfi_stocks_commodities` | `symbol`, `interval`, `limit` | 258+ 24/7 global stocks (`NVDA`/`TSLA`/`AAPL`/`OPENAI`), indices (`SPY`/`QQQ`), Gold (`XAU`) & Oil (`BZ`/`CL`) |
 | 47 | `get_options_vol_surface_blocks` | `coin` (`BTC`/`ETH`) | Options Volatility Surface (`ATM IV`, `25Δ RR25`, `BF25`), Deribit `DVOL` vs `RV30` (`VRP`) & live Block Tape |
 | 48 | `get_multi_exchange_oi_profile` | `symbol` | 5-venue global OI/volume/funding aggregate, 7D price-bucket Trapped OI & Delta profile, `P(x)` histogram & breaking wire |
-| 49 | `get_oyuncu_kripto_bulteni` | — | Live composite crypto briefing combining key market signals, sentiment & macro pulse |
+| 49 | `get_onchain_reserves_etf_flows` | — | L1 CEX Proof-of-Reserves 1D/7D shifts, Stablecoin dry powder, BTC/ETH active addresses, Hashrate & US Spot BTC/ETH ETF volumes |
+| 50 | `get_oyuncu_kripto_bulteni` | — | Live composite crypto briefing combining key market signals, sentiment & macro pulse |
 
 ---
 
@@ -118,7 +119,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 
 | Tier | Price | Rate & Monthly Quota | Commercial Rights & Domain Locks | Isolated Custom MCP Factory |
 |---|---|---|---|---|
-| **Free (Preview)** | **$0** | 15 req/hr (IP) | Preview only (no commercial use) | — |
+| **Free (Preview)** | **$0** | 30 req/hr (IP) | Preview only (no commercial use) | — |
 | **Personal Premium** | Included in Site Premium | **60 req/min** · 150k/mo | Personal AI agents only (non-commercial) | — (46 built-in tools) |
 | **Startup B2B** | **$99/mo** ($79/mo annual) | **300 req/min** · 500k/mo | Commercial apps/sites (*Powered by TraderTurks*) · **1 Domain/IP Lock** | **3 Isolated Custom MCP Tools** |
 | **Institutional B2B** | **$299/mo** (Enterprise $699+) | **1,000 req/min** · 3M/mo | **White-Label** (no attribution) · **5 Domain/IP Locks** + SLA | **10 Isolated Custom MCP Tools** |

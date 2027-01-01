@@ -1,7 +1,7 @@
 {
   "name": "traderturks-mcp",
-  "version": "2.4.0",
-  "description": "49 Live Crypto, 24/7 TradFi Stocks/Gold/Oil & Quant MCP Tools: 258+ Stocks/Indices/Metals/Oil Contracts, Options Vol Surface (RR25/BF25/DVOL/VRP) & Block Tape, 5-Venue Global OI & Price Trapped OI Profile, Footprint/TPO, Flow Radar, Prompt-to-Pine v6 Compiler, 5Y TimesFM 3.0 Arena & Hyperliquid whales.",
+  "version": "2.5.0",
+  "description": "50 Live Crypto, 24/7 TradFi Stocks/Gold/Oil, L1 On-Chain Reserves, US Spot ETF & Quant MCP Tools: Proof-of-Reserves, Stablecoins, Spot BTC/ETH ETFs, 258+ TradFi Assets, Options Vol Surface, 5-Venue OI Profile, Footprint/TPO, Flow Radar, Pine v6 Compiler & 5Y TimesFM 3.0.",
   "type": "module",
   "bin": {
     "traderturks-mcp": "./index.mjs"

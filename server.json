@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rikardinyo/traderturks-mcp",
-  "title": "TraderTurks Crypto, 24/7 Stocks/Gold & Quant MCP (49 Live Tools)",
-  "description": "49 live tools: Crypto, 24/7 Stocks/Gold/Oil, Options IV Surface, 5-Venue OI, Footprint & TimesFM 3.",
+  "title": "TraderTurks Crypto, 24/7 Stocks, On-Chain & Quant MCP (50 Tools)",
+  "description": "50 live tools: Crypto, 24/7 Stocks/Gold, On-Chain Reserves & Spot ETFs, Options IV & TimesFM 3.0.",
   "websiteUrl": "https://traderturks.com/en/mcp",
   "repository": {
     "url": "https://github.com/Rikardinyo/traderturks-mcp",
     "source": "github"
   },
-  "version": "2.4.0",
+  "version": "2.5.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Bearer tt_live_... API key from https://traderturks.com/en/mcp for 300 req/min & full 600+ coin depth. Omit for instant Free Tier (15 req/hour).",
+          "description": "Optional Bearer tt_live_... API key from https://traderturks.com/en/mcp for 300 req/min & full 600+ coin depth. Omit for instant Free Tier (30 req/hour).",
           "isRequired": false,
           "isSecret": true
         }
