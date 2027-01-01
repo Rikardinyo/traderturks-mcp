@@ -473,7 +473,7 @@ const TOOLS = [
   {
     name: "get_stop_hunt_matrix",
     description:
-      "Returns Asia/London/New York session stop-hunt adverse excursion risk, 10x leverage liquidation probability (even when right on direction), safe max leverage ceiling, and 7x24 weekday/hour heatmap across 500 crypto pairs.",
+      "Returns Asia/London/New York session stop-hunt adverse excursion risk, 10x leverage liquidation probability (even when right on direction), volatility-implied leverage ceiling, and 7x24 weekday/hour heatmap across 500 crypto pairs.",
     inputSchema: {
       type: "object",
       properties: {
