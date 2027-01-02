@@ -1,6 +1,6 @@
 <div align="center">
 
-# TraderTurks Crypto, 24/7 TradFi, On-Chain & Quant MCP Server (v2.5.0 — 50 Live Built-in & B2B Tools)
+# TraderTurks Crypto, 24/7 TradFi, On-Chain & Quant MCP Server (v2.5.0 — 49 Built-in & Auto-Synced Custom Tools, 50 Live)
 
 **Real-time Crypto, Footprint & TPO Market Profile, -100..+100 Order Flow Radar, Prompt-to-Pine v6 Compiler, TimesFM 3.0 Multivariate AI Cones, Hourly Agenda, Derivatives, On-Chain & Custom Auto-Synced MCP Builder for Claude, Cursor, Antigravity, Windsurf, Codex & AI Agents**
 
@@ -35,9 +35,9 @@
 
 ---
 
-## Why TraderTurks MCP v2.3.0?
+## Why TraderTurks MCP v2.5.0?
 
-Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0** gives your AI agent **46 institutional-grade market, Order Flow Footprint/TPO, Prompt-to-Pine v6 compilation, TimesFM 3.0 multivariate forecasting, 5-year 500-coin benchmark, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 of 41 live site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
+Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.5.0** gives your AI agent **49 institutional-grade market, Order Flow Footprint/TPO, Prompt-to-Pine v6 compilation, TimesFM 3.0 multivariate forecasting, 5-year 500-coin benchmark, microstructure, derivatives, prediction-market, and quantitative auditing tools** — plus a **Dynamic Custom MCP Factory** where authorized builders combine any 1–6 of 45 live site modules into new tools that **auto-sync live into the global TraderTurks MCP catalog** with zero rebuild and zero npm dependencies:
 
 - **Institutional Footprint Clusters & TPO Market Profile (`get_footprint_tpo_profile`):** Live Bid × Ask candle volume clusters, bar delta, POC, stacked directional imbalances, A–Z TPO session letter profiles, 70% Value Area (`VAH` / `VAL` / `POC`), Initial Balance (`IB`), Rotation Factor, and untouched **Naked POC** magnet levels.
 - **-100..+100 Order Flow Radar, DOM Walls & Stop-Hunt Session Clock (`get_flow_radar_session_clock`):** Real-time composite momentum gauge combining aggressive trade delta, L2 DOM book skew, Session VWAP & Value Area, top L2 bid/ask liquidity walls, and 5-year **14:00 UTC / 00:00 UTC** stop-hunt session trap alerts.
@@ -66,7 +66,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 | 2 | `get_hyperliquid_whales` | `coin` (optional) | Hyperliquid whale positions, leverage, uPnL & **real liquidation prices** |
 | 3 | `get_exchange_arbitrage` | — | 9-exchange live spot arbitrage spreads (Binance, Bybit, OKX, Gate, KuCoin, Bitget, MEXC, HTX, Crypto.com) |
 | 4 | `get_funding_rates` | — | Extreme 8h perpetual funding rates & short/long squeeze scores |
-| 5 | `get_liquidations_24h` | — | 24h forced long/short futures liquidations & top rekt symbols |
+| 5 | `get_liquidations_24h` | — | 24h forced long/short futures liquidations across 10 public venues & top rekt symbols |
 | 6 | `get_futures_oi_history` | `symbol`, `interval` | Perpetual Open Interest history (`5m`, `15m`, `30m`, `1h`, `4h`, `1d`) |
 | 7 | `get_btc_cycle_signals` | — | 12 Bitcoin Bull Peak indicators (Pi Cycle, Mayer, 200WMA, AHR999, Rainbow) + BTC/ETH monthly returns |
 | 8 | `get_coinbase_premium` | — | US institutional Coinbase vs Binance BTC/ETH premium, basis APR & stablecoin liquidity |
@@ -94,13 +94,13 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 | 30 | `get_ml_price_forecast` | `symbol`, `interval` | Out-of-sample Machine Learning directional probability forecast (`1h`, `4h`, `1d`) |
 | 31 | `get_market_pulse_calendar` | — | Macro economic calendar, upcoming coin catalysts, DeFi TVL & Fear & Greed pulse |
 | 32 | `get_cross_pair_cointegration` | `limit` | Cross-pair cointegration Z-scores, statistical twins, half-life & laggard opportunities |
-| 33 | `list_site_mcp_sources` | — | Lists all 41 live TraderTurks site modules & registered custom auto-synced MCP tools |
+| 33 | `list_site_mcp_sources` | — | Lists all 45 live TraderTurks site modules & registered custom auto-synced MCP tools |
 | 34 | `create_custom_mcp_tool` | `name`, `title`, `description`, `sources` | Composes any 1–6 site modules into a new custom MCP tool & auto-registers it globally |
 | 35 | `get_timesfm_v3_forecast` | `symbol`, `interval` (`15m`/`1h`/`1d`) | TimesFM 3.0 multivariate 12-bar cones, anomalies, BTC rotation alpha, leverage shield & grades |
 | 36 | `get_hourly_market_agenda` | `hourTimestamp` (optional) | Hourly #BTC 1H technical outlook, 1H top gainers/losers, 1H sentiment & 48H archive |
 | 37 | `get_global_macro_liquidity` | — | Official US TGA, NY Fed SOFR/EFFR/ON RRP, CBOE VIX/VIX3M stress & 6-Rule Global Desk |
 | 38 | `get_verified_calls_leaderboard` | `limit` | Immutable verified crypto trade calls (entry/stop/TP/PnL) & analyst leaderboard |
-| 39 | `get_liquidation_scanner` | `limit` | Live 5-timeframe (`1m`/`5m`/`15m`/`1h`/`4h`) futures forced liquidation scanner |
+| 39 | `get_liquidation_scanner` | `limit` | Live 5-timeframe (`1m`/`5m`/`15m`/`1h`/`4h`) multi-venue forced liquidation scanner |
 | 40 | `get_timesfm_5y_research` | `symbol`, `interval`, `limit` | 5-Year 500-Coin TimesFM 3.0 AI Atlas (`A+/A/B/C`), BTC -5% crash beta (Fortress/Spring/Glass), fakeouts & 3σ shock memory |
 | 41 | `get_25_strategy_benchmark` | `symbol`, `interval` | Fee-adjusted (0.24%) $10,000 bankroll leaderboard comparing 25 technical/ICT strategies vs. TimesFM 3.0 |
 | 42 | `get_stop_hunt_matrix` | `symbol`, `interval` | Asia/London/NY stop-hunt tail risk, 10x liquidation probability, safe leverage ceiling & 7×24 hour heatmap |
@@ -109,7 +109,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 | 45 | `build_pine_v6_strategy` | `prompt`, `symbol`, `interval` | Compiles EN/TR prompts into `//@version=6` Pine Script, runs live backtest & 8-rule validation scorecard |
 | 46 | `get_tradfi_stocks_commodities` | `symbol`, `interval`, `limit` | 258+ 24/7 global stocks (`NVDA`/`TSLA`/`AAPL`/`OPENAI`), indices (`SPY`/`QQQ`), Gold (`XAU`) & Oil (`BZ`/`CL`) |
 | 47 | `get_options_vol_surface_blocks` | `coin` (`BTC`/`ETH`) | Options Volatility Surface (`ATM IV`, `25Δ RR25`, `BF25`), Deribit `DVOL` vs `RV30` (`VRP`) & live Block Tape |
-| 48 | `get_multi_exchange_oi_profile` | `symbol` | 5-venue global OI/volume/funding aggregate, 7D price-bucket Trapped OI & Delta profile, `P(x)` histogram & breaking wire |
+| 48 | `get_multi_exchange_oi_profile` | `symbol` | 19-venue global OI/volume/funding aggregate, 7D price-bucket Trapped OI & Delta profile, `P(x)` histogram & breaking wire |
 | 49 | `get_onchain_reserves_etf_flows` | — | L1 CEX Proof-of-Reserves 1D/7D shifts, Stablecoin dry powder, BTC/ETH active addresses, Hashrate & US Spot BTC/ETH ETF volumes |
 | 50 | `get_oyuncu_kripto_bulteni` | — | Live composite crypto briefing combining key market signals, sentiment & macro pulse |
 
@@ -120,7 +120,7 @@ Most crypto AI plugins only return basic spot prices. **TraderTurks MCP v2.3.0**
 | Tier | Price | Rate & Monthly Quota | Commercial Rights & Domain Locks | Isolated Custom MCP Factory |
 |---|---|---|---|---|
 | **Free (Preview)** | **$0** | 30 req/hr (IP) | Preview only (no commercial use) | — |
-| **Personal Premium** | Included in Site Premium | **60 req/min** · 150k/mo | Personal AI agents only (non-commercial) | — (46 built-in tools) |
+| **Personal Premium** | Included in Site Premium | **60 req/min** · 150k/mo | Personal AI agents only (non-commercial) | — (49 built-in tools) |
 | **Startup B2B** | **$99/mo** ($79/mo annual) | **300 req/min** · 500k/mo | Commercial apps/sites (*Powered by TraderTurks*) · **1 Domain/IP Lock** | **3 Isolated Custom MCP Tools** |
 | **Institutional B2B** | **$299/mo** (Enterprise $699+) | **1,000 req/min** · 3M/mo | **White-Label** (no attribution) · **5 Domain/IP Locks** + SLA | **10 Isolated Custom MCP Tools** |
 

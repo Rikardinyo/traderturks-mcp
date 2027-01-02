@@ -1,8 +1,8 @@
-# TraderTurks Crypto Intelligence MCP Server (v2.3.0 — 46 Live Tools)
+# TraderTurks Crypto Intelligence MCP Server (v2.5.0 — 50 Live Tools)
 
 > **OPEN SOURCE MCP · FREE + PREMIUM + B2B TIERS** · **CLAUDE · CURSOR · ANTIGRAVITY · WINDSURF**
 
-Give any AI agent 46 live crypto quant tools: Footprint & TPO Market Profile (`get_footprint_tpo_profile`), -100..+100 Order Flow Radar & Stop-Hunt Clock (`get_flow_radar_session_clock`), Prompt-to-Pine v6 Compiler & Validator (`build_pine_v6_strategy`), Google TimesFM 3.0 12-bar cones, 5-Year 500-Coin AI Arena, Hyperliquid real liquidation whales, and 9-exchange arbitrage. Start free with zero API key (15 req/hr), upgrade to Personal Premium (60 req/min) or Startup/Enterprise B2B (300–1,000 req/min).
+Give any AI agent 50 live crypto quant tools: Footprint & TPO Market Profile (`get_footprint_tpo_profile`), -100..+100 Order Flow Radar & Stop-Hunt Clock (`get_flow_radar_session_clock`), Prompt-to-Pine v6 Compiler & Validator (`build_pine_v6_strategy`), Google TimesFM 3.0 12-bar cones, 5-Year 500-Coin AI Arena, Hyperliquid real liquidation whales, and 9-exchange arbitrage. Start free with zero API key (15 req/hr), upgrade to Personal Premium (60 req/min) or Startup/Enterprise B2B (300–1,000 req/min).
 
 ---
 

@@ -1,8 +1,8 @@
-# TraderTurks Kripto Zekâsı MCP Sunucusu (v2.3.0 — 46 Canlı Araç)
+# TraderTurks Kripto Zekâsı MCP Sunucusu (v2.5.0 — 50 Canlı Araç)
 
 > **AÇIK KAYNAK MCP · ÜCRETSİZ + PREMİUM + B2B** · **CLAUDE · CURSOR · ANTIGRAVITY · WINDSURF**
 
-AI ajanlarınıza 46 canlı kripto ve Order Flow aracı bağlayın: Footprint & TPO Piyasa Profili (`get_footprint_tpo_profile`), -100..+100 İbreli Akış Radarı & Stop-Avı Saati (`get_flow_radar_session_clock`), Doğal Dilden Pine v6 Strateji Derleyicisi (`build_pine_v6_strategy`), Google TimesFM 3.0 olasılık konileri, 5 Yıllık 500 Coin AI Arena, Hyperliquid gerçek balina likidasyonları ve 9 borsa arbitrajı. API anahtarsız ücretsiz başlayın (15/saat), Bireysel Premium (60/dk) veya B2B (300–1.000/dk) ile ölçekleyin.
+AI ajanlarınıza 50 canlı kripto ve Order Flow aracı bağlayın: Footprint & TPO Piyasa Profili (`get_footprint_tpo_profile`), -100..+100 İbreli Akış Radarı & Stop-Avı Saati (`get_flow_radar_session_clock`), Doğal Dilden Pine v6 Strateji Derleyicisi (`build_pine_v6_strategy`), Google TimesFM 3.0 olasılık konileri, 5 Yıllık 500 Coin AI Arena, Hyperliquid gerçek balina likidasyonları ve 9 borsa arbitrajı. API anahtarsız ücretsiz başlayın (15/saat), Bireysel Premium (60/dk) veya B2B (300–1.000/dk) ile ölçekleyin.
 
 ---
 

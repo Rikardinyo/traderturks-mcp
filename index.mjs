@@ -63,7 +63,7 @@ const TOOLS = [
   {
     name: "get_liquidations_24h",
     description:
-      "Returns 24-hour forced long and short crypto futures liquidation totals and top liquidated coins on Binance Futures.",
+      "Returns 24-hour forced long and short crypto futures liquidation totals and top liquidated coins across 10 public futures venues.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "24h Forced Liquidations", ...READONLY_ANNOTATIONS },
   },
@@ -434,7 +434,7 @@ const TOOLS = [
   {
     name: "get_liquidation_scanner",
     description:
-      "Returns the live 5-timeframe (1m, 5m, 15m, 1h, 4h) Binance Futures forced liquidation scanner showing exact USD wiped per contract and dominant liquidated side.",
+      "Returns the live 5-timeframe (1m, 5m, 15m, 1h, 4h) multi-venue forced liquidation scanner showing exact USD wiped per contract and dominant liquidated side.",
     inputSchema: {
       type: "object",
       properties: {
@@ -558,7 +558,7 @@ const TOOLS = [
   {
     name: "get_multi_exchange_oi_profile",
     description:
-      "Returns 5-exchange aggregated global perpetual Open Interest, 24h volume & funding bias (Binance, Bybit, OKX, Hyperliquid L1+HIP3, Deribit), plus a 7-day price-bucket Trapped Long/Short OI & Taker Volume Delta profile, historical probability percentile histogram P(x <= current), and real-time breaking market news wire.",
+      "Returns aggregated global perpetual Open Interest, 24h volume and funding bias across the 19 chart futures venues that publish open interest, plus LBank volume, a 7-day price-bucket Trapped Long/Short OI and Taker Volume Delta profile, historical probability percentile histogram P(x <= current), and real-time breaking market news wire.",
     inputSchema: {
       type: "object",
       properties: {
